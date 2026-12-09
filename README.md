@@ -4,6 +4,12 @@ Curso de "Análisis técnico y funcional de aplicaciones con IA"
 
 > Curso de Tecnofor para Unisys impartido por Alberto Basalo
 
+Repo: <https://github.com/AlbertoBasaloAcademy/ai-unisys>
+
+```bash
+git clone https://github.com/AlbertoBasaloAcademy/ai-unisys.git
+```
+
 ## Contenido
 
 - Material del [curso en PDF](curso/), en una carpeta por sesión.
