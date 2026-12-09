@@ -7,11 +7,19 @@
 
 Un repo con el código, los documentos y las instrucciones del agente en `AGENTS.md` (y `CLAUDE.md` con `@AGENTS.md`).
 
-## Idea de partida
+## Decidido en la reunión de arranque
 
-> Un ejemplo. La reunión de arranque lo confirma o lo cambia.
+> Fecha: 2026-12-09.
 
-- Una CLI en .NET 10 (System.CommandLine), que una skill puede llamar.
+- **Forma del producto**: una CLI en C#.
+- **Tres comandos**: uno para ingerir el CSV, otro para las métricas y otro para estimar una duración.
+- **Quién la llama**: una skill de Claude. La skill clasifica la tarea con un modelo y después llama a la CLI con la categoría.
+
+## Idea de partida (sin confirmar)
+
+> Detalles técnicos que la reunión no ha cambiado. Se confirman al empezar a programar.
+
+- .NET 10 con System.CommandLine.
 - Capas Domain / Application / CLI, con el prefijo `AiUnisys`.
 - Pruebas con xUnit; las E2E ejecutan la CLI.
 - Carpetas: `src/`, `tests/`, `docs/` y `.claude/skills/`.
@@ -25,6 +33,6 @@ dotnet run --project src/AiUnisys.Cli -- --help
 
 ## Abierto
 
-- [ ] ¿Qué tecnología y qué forma de producto (CLI, API u otra)?
-- [ ] ¿Dónde guardamos los datos reales?
-- [ ] ¿Qué entidades, comandos y capas? (M03 y M04)
+- [ ] ¿Dónde guarda la CLI el histórico ingerido (fichero, base de datos local u otro)?
+- [ ] ¿Nombres y parámetros exactos de los tres comandos?
+- [ ] ¿Qué entidades y capas? (M03 y M04)

@@ -7,14 +7,24 @@
 
 Una aplicación interna para un equipo de desarrollo .NET. Usa los datos que el equipo ya tiene para ayudarle a decidir.
 
-## Idea de partida
+## Decidido en la reunión de arranque
 
-> Un ejemplo. La reunión de arranque lo confirma o lo cambia.
+> Fecha: 2026-12-09.
 
-Estimar el trabajo pendiente con el histórico de sprints. El código calcula y una skill aporta el juicio del LLM. Sin datos reales, usamos un CSV ficticio.
+Estimar la duración de una tarea nueva a partir del histórico de tareas terminadas.
+
+- **Entrada**: un CSV con el histórico de tareas y sus duraciones. Sin datos reales, usamos un CSV ficticio.
+- **Tres capacidades**:
+  1. **Ingerir** el CSV del histórico.
+  2. **Dar métricas** sobre el histórico.
+  3. **Estimar** la duración de una tarea nueva.
+- **Reparto del trabajo** en la estimación:
+  - La skill **clasifica** la tarea con un modelo (LLM).
+  - El programa calcula la estimación con la categoría y el histórico.
 
 ## Abierto
 
-- [ ] ¿Qué problema del equipo resolvemos?
-- [ ] ¿Qué datos tenemos y cuáles podemos compartir?
-- [ ] ¿Cómo se resuelve hoy?
+- [ ] ¿Qué columnas tiene el CSV del histórico?
+- [ ] ¿Qué categorías usa la clasificación?
+- [ ] ¿Qué métricas necesita el equipo?
+- [ ] ¿Qué datos reales tenemos y cuáles podemos compartir?

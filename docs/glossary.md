@@ -1,24 +1,28 @@
 # Glosario de ai-unisys
 
 > **Glosario** · **Dominio**: las palabras del negocio, con una sola definición cada una.
-> Qué se construye: [brief](brief.md). Todos los documentos: [README.md](../README.md)
+> Qué se construye: [brief](brief.md). Con qué tecnología: [blueprint](blueprint.md). Cómo se trabaja: [playbook](playbook.md). Todos los documentos: [README.md](../README.md)
 
 ## Propuesta
 
 Cada término tiene **una** definición. "No usar" indica sinónimos que evitamos para no crear confusión.
 
-## Idea de partida
+## Términos
 
-> Un ejemplo. La reunión de arranque lo confirma o lo cambia.
+> Ajustados al problema decidido en la reunión de arranque (2026-12-09). Pendientes de confirmar con la clase.
 
 | Término | Definición | No usar |
 |---|---|---|
-| **Estimación** | Predicción de cuánto trabajo o tiempo falta. | previsión, cálculo |
-| **Histórico** | Los datos de sprints e historias ya terminados. Es la entrada de la estimación. | base de datos, log |
-| **Sprint** | Periodo fijo de trabajo del equipo (normalmente de 1 a 4 semanas). | iteración |
-| **Puntos de historia** | Medida relativa del esfuerzo de una historia. | complejidad, horas |
-| **Velocidad** | Puntos de historia terminados por sprint. | rendimiento |
+| **Tarea** | Una unidad de trabajo del equipo, con una descripción y una duración. | historia, ticket |
+| **Duración** | El tiempo real que tardó una tarea terminada. | esfuerzo, coste |
+| **Histórico** | Las tareas terminadas, con sus duraciones. Entra en la aplicación como CSV. Es la entrada de la estimación. | base de datos, log |
+| **Ingesta** | Cargar el CSV del histórico en la aplicación. | importación, carga |
+| **Categoría** | El tipo de una tarea. La asigna la skill con un modelo. | tipo, etiqueta |
+| **Clasificación** | Asignar una categoría a una tarea. | etiquetado |
+| **Métrica** | Un valor calculado sobre el histórico (por ejemplo, la duración media por categoría). | estadística, KPI |
+| **Estimación** | La duración que la aplicación predice para una tarea nueva, a partir de su categoría y del histórico. | previsión, inferencia, cálculo |
 
 ## Abierto
 
-- [ ] ¿Qué términos usa el dominio que elige la clase?
+- [ ] ¿Confirmamos "estimación" como término único? En la reunión también se dijo "previsión" e "inferir".
+- [ ] ¿Qué categorías concretas existen?

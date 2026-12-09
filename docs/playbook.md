@@ -7,15 +7,16 @@
 
 Los alumnos representan a la empresa: ellos deciden cómo se trabaja.
 
-## Idea de partida
+## Decidido en la reunión de arranque
 
-> Un ejemplo. La reunión de arranque lo confirma o lo cambia.
+> Fecha: 2026-12-09.
 
-- Un commit por paso, con Conventional Commits.
-- Una rama por sesión, que entra en `main` al terminar.
+- **Control de versiones**: git.
+- **Ramas**: una rama por módulo del curso (por ejemplo, `M01-fundamentos`), no una por funcionalidad. La rama entra en `main` al terminar el módulo.
+- **Commits**: cada funcionalidad va en commits con Conventional Commits.
 
 ## Abierto
 
-- [ ] ¿Qué documentos guardan el conocimiento del proyecto?
 - [ ] ¿Cómo gestionamos los cambios: Spec-less, Spec-first o Spec-anchored?
-- [ ] ¿Qué flujo de git seguimos?
+- [ ] ¿Qué hacemos con las especificaciones cuando el cambio termina (borrarlas, archivarlas o mantenerlas)?
+- [ ] ¿Qué documentos guardan el conocimiento del proyecto?
