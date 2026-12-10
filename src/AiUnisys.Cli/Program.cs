@@ -20,8 +20,20 @@ foreach (var (categoria, mediana) in medianas)
 }
 
 // Estimación: mediana de la categoría pedida, redondeada a horas enteras.
-var estimacion = (int)Math.Round(medianas[args[1]], MidpointRounding.AwayFromZero);
-Console.WriteLine($"Estimación ({args[1]}): {estimacion}");
+if (args.Length < 2)
+{
+    Console.Error.WriteLine("Falta la categoría. Uso: <ruta-historico.csv> <categoria>");
+    return 1;
+}
+var categoriaPedida = args[1];
+if (!medianas.TryGetValue(categoriaPedida, out var medianaPedida))
+{
+    Console.Error.WriteLine($"Categoría desconocida: {categoriaPedida}. Válidas: {string.Join(", ", medianas.Keys)}");
+    return 1;
+}
+var estimacion = (int)Math.Round(medianaPedida, MidpointRounding.AwayFromZero);
+Console.WriteLine($"Estimación ({categoriaPedida}): {estimacion}");
+return 0;
 
 static double Mediana(IEnumerable<int> duraciones)
 {
