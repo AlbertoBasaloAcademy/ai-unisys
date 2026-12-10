@@ -2,7 +2,7 @@
 name: estimar
 description: Ejecuta la CLI con el histórico y una categoría, y explica la mediana y la estimación que devuelve.
 argument-hint: <categoria>
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Estimar
