@@ -1,7 +1,7 @@
-# Blueprint de ai-unisys
+# Tecnología de ai-unisys
 
-> **Blueprint** (plano técnico) · **Tecnología**: con qué se desarrolla, cómo se instala y dónde va cada cosa.
-> Qué se construye: [brief](brief.md). Cómo se trabaja: [playbook](playbook.md). Todos los documentos: [README.md](../README.md)
+> **Tecnología** (plano técnico) · **Tecnología**: con qué se desarrolla, cómo se instala y dónde va cada cosa.
+> Qué se construye: [producto](producto.md). Cómo se trabaja: [proceso](proceso.md). Todos los documentos: [README.md](../README.md)
 
 ## Propuesta
 

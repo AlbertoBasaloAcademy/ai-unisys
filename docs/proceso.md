@@ -1,7 +1,7 @@
-# Playbook de ai-unisys
+# Proceso de ai-unisys
 
-> **Playbook** (manual de trabajo) · **Ingeniería**: cómo se desarrolla, a lo largo de todo el ciclo de vida.
-> Qué se construye: [brief](brief.md). Con qué tecnología: [blueprint](blueprint.md). Todos los documentos: [README.md](../README.md)
+> **Proceso** (manual de trabajo) · **Ingeniería**: cómo se desarrolla, a lo largo de todo el ciclo de vida.
+> Qué se construye: [producto](producto.md). Con qué tecnología: [tecnología](tecnologia.md). Todos los documentos: [README.md](../README.md)
 
 ## Propuesta
 
@@ -14,6 +14,7 @@ Los alumnos representan a la empresa: ellos deciden cómo se trabaja.
 - **Control de versiones**: git.
 - **Ramas**: una rama por módulo del curso (por ejemplo, `M01-fundamentos`), no una por funcionalidad. La rama entra en `main` al terminar el módulo.
 - **Commits**: cada funcionalidad va en commits con Conventional Commits.
+- **Idioma**: trabajamos en español. El código y los comandos van en inglés.
 
 ## Abierto
 

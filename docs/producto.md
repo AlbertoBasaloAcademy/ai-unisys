@@ -1,7 +1,7 @@
-# Brief de ai-unisys
+# Producto de ai-unisys
 
-> **Brief** (ficha del producto) · **Dominio**: qué se construye, para quién y para qué.
-> Con qué tecnología: [blueprint](blueprint.md). Cómo se trabaja: [playbook](playbook.md). Todos los documentos: [README.md](../README.md)
+> **Producto** (ficha del producto) · **Dominio**: qué se construye, para quién y para qué.
+> Con qué tecnología: [tecnología](tecnologia.md). Cómo se trabaja: [proceso](proceso.md). Todos los documentos: [README.md](../README.md)
 
 ## Propuesta
 
