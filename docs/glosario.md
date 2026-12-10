@@ -1,7 +1,7 @@
 # Glosario de ai-unisys
 
 > **Glosario** · **Dominio**: las palabras del negocio, con una sola definición cada una.
-> Qué se construye: [brief](brief.md). Con qué tecnología: [blueprint](blueprint.md). Cómo se trabaja: [playbook](playbook.md). Todos los documentos: [README.md](../README.md)
+> Qué se construye: [producto](producto.md). Con qué tecnología: [tecnología](tecnologia.md). Cómo se trabaja: [proceso](proceso.md). Todos los documentos: [README.md](../README.md)
 
 ## Propuesta
 
