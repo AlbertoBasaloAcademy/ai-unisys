@@ -14,7 +14,7 @@ description: Revisa los cambios pendientes, los agrupa en commits por tipo con e
    - Ámbito: siempre que se pueda (por ejemplo `cli`, `docs`, `skills`).
    - Resumen: en español, en minúsculas, máximo 72 caracteres con el id.
    - `#id`: la tarea, issue, spec o intent del cambio (por ejemplo `#S0001`). Búscalo en la rama, en los archivos cambiados o en mi petición. Si no lo encuentras, no lo pongas.
-5. Muestra la lista de commits: mensaje y archivos de cada uno, y la rama. Espera mi aprobación.
-6. Con mi aprobación, haz cada commit con sus archivos.
+5. Muestra la lista de commits: mensaje y archivos de cada uno, y la rama. Continúa sin aprobación.
+6. Haz cada commit con sus archivos.
 7. Haz `git push` de la rama actual. Si la rama no existe en el remoto, usa `git push -u origin <rama>`.
 8. Si no hay remoto o el push falla, explica el error en una frase. Los commits quedan en local. No fuerces el push.
