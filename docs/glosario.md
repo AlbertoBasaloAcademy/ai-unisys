@@ -21,8 +21,8 @@ Cada término tiene **una** definición. "No usar" indica sinónimos que evitamo
 | **Clasificación** | Asignar una categoría a una tarea. | etiquetado |
 | **Métrica** | Un valor calculado sobre el histórico (por ejemplo, la duración media por categoría). | estadística, KPI |
 | **Estimación** | La duración que la aplicación predice para una tarea nueva, a partir de su categoría y del histórico. | previsión, inferencia, cálculo |
+| **Mediana** | El valor central de las duraciones de una categoría, ordenadas de menor a mayor. | promedio |
 
 ## Abierto
 
-- [ ] ¿Confirmamos "estimación" como término único? En la reunión también se dijo "previsión" e "inferir".
-- [ ] ¿Qué categorías concretas existen?
+- [ ] ¿Qué categorías tiene el CSV ficticio? (las categorías salen del histórico: [producto](producto.md#reglas-de-negocio))
