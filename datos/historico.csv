@@ -1,0 +1,21 @@
+tarea,categoria,duracion
+Crear endpoint de login,backend,6
+Pantalla de alta de cliente,frontend,5
+Migrar tabla de pedidos,base-datos,4
+Pruebas del carrito,pruebas,3
+Documentar la API de pagos,documentacion,2
+Corregir cálculo de IVA,backend,3
+Formulario de búsqueda,frontend,4
+Índice en tabla de facturas,base-datos,1
+Pruebas de integración de envíos,pruebas,7
+Guía de despliegue,documentacion,3
+Servicio de notificaciones,backend,9
+Menú responsive,frontend,2
+Procedimiento de cierre mensual,base-datos,8
+Pruebas de rendimiento del login,pruebas,5
+Manual del panel de control,documentacion,4
+Exportar informe a PDF,backend,7
+Tabla paginada de productos,frontend,6
+Copia de seguridad nocturna,base-datos,3
+Pruebas del flujo de pago,pruebas,6
+Notas de la versión 2.0,documentacion,1
