@@ -13,11 +13,12 @@ Un repo con el código, los documentos y las instrucciones del agente en `AGENTS
 
 - **Forma del producto**: una CLI en C#.
 - **Tres comandos**: uno para ingerir el CSV, otro para las métricas y otro para estimar una duración.
-- **Quién la llama**: una skill de Claude. La skill clasifica la tarea con un modelo y después llama a la CLI con la categoría.
+- **Quién la llama**: el desarrollador directamente, o una skill de Claude. La skill clasifica la tarea con un modelo, llama a la CLI con la categoría y corrige la estimación ([reglas](producto.md#reglas-de-negocio)).
 
 ## Formato del histórico
 
 - CSV con las columnas `id`, `description`, `category`, `duration` (unidad en [producto](producto.md#reglas-de-negocio)).
+- El CSV ficticio está en `data/historico-ficticio.csv`, para que todos prueben la ingesta con los mismos datos.
 
 ## Comandos de la CLI
 
@@ -27,13 +28,15 @@ Un repo con el código, los documentos y las instrucciones del agente en `AGENTS
 
 ## Almacén del histórico
 
-- La ingesta valida el CSV y guarda el histórico en un fichero JSON local. Métricas y estimación leen ese JSON.
+- La ingesta valida el CSV y guarda el histórico en `data/historico.json`, dentro del repo. Métricas y estimación leen ese JSON.
+- La CLI se ejecuta desde la raíz del repo y usa esa ruta relativa. Motivo del JSON: [decisiones](decisiones.md#almacén-del-histórico-json-no-base-de-datos).
 
 ## Arquitectura
 
+- **Contenedores**: la skill, la CLI y el almacén JSON del histórico. Sistemas externos: el modelo (Claude) y el gestor de tareas.
 - .NET 10 con System.CommandLine.
 - Capas Domain / Application / Cli, con el prefijo `AiUnisys`.
-- Carpetas: `src/`, `docs/` y `.claude/skills/`. Cómo compilar y ejecutar: [proceso](proceso.md#compilar-y-ejecutar).
+- Carpetas: `src/`, `data/`, `docs/` y `.claude/skills/`. Cómo compilar y ejecutar: [proceso](proceso.md#compilar-y-ejecutar).
 
 ## Pruebas
 
@@ -45,6 +48,5 @@ Un repo con el código, los documentos y las instrucciones del agente en `AGENTS
 
 ## Abierto
 
-- [ ] ¿Ruta del fichero JSON del histórico?
 - [ ] ¿Qué entidades tiene cada capa? (M03 y M04)
 - [ ] ¿Cuándo añadimos pruebas y con qué herramienta?
