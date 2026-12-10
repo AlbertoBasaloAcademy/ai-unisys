@@ -13,26 +13,40 @@ Un repo con el código, los documentos y las instrucciones del agente en `AGENTS
 
 - **Forma del producto**: una CLI en C#.
 - **Tres comandos**: uno para ingerir el CSV, otro para las métricas y otro para estimar una duración.
-- **Quién la llama**: una skill de Claude. La skill clasifica la tarea con un modelo y después llama a la CLI con la categoría.
+- **Quién la llama**: el desarrollador directamente, o una skill de Claude. La skill clasifica la tarea con un modelo, llama a la CLI con la categoría y corrige la estimación ([reglas](producto.md#reglas-de-negocio)).
 
-## Idea de partida (sin confirmar)
+## Formato del histórico
 
-> Detalles técnicos que la reunión no ha cambiado. Se confirman al empezar a programar.
+- CSV con las columnas `id`, `description`, `category`, `duration` (unidad en [producto](producto.md#reglas-de-negocio)).
+- El CSV ficticio está en `data/historico-ficticio.csv`, para que todos prueben la ingesta con los mismos datos.
 
+## Comandos de la CLI
+
+- `ingerir <csv>`, `metricas`, `estimar --categoria <c>` y `categorias` (lista las categorías del histórico para la skill).
+- Los comandos van en español y sin tildes, como excepción a la regla de idioma de [proceso](proceso.md).
+- La salida es solo texto legible; la skill la interpreta.
+
+## Almacén del histórico
+
+- La ingesta valida el CSV y guarda el histórico en `data/historico.json`, dentro del repo. Métricas y estimación leen ese JSON.
+- La CLI se ejecuta desde la raíz del repo y usa esa ruta relativa. Motivo del JSON: [decisiones](decisiones.md#almacén-del-histórico-json-no-base-de-datos).
+
+## Arquitectura
+
+- **Contenedores**: la skill, la CLI y el almacén JSON del histórico. Sistemas externos: el modelo (Claude) y el gestor de tareas.
 - .NET 10 con System.CommandLine.
-- Capas Domain / Application / CLI, con el prefijo `AiUnisys`.
-- Pruebas con xUnit; las E2E ejecutan la CLI.
-- Carpetas: `src/`, `tests/`, `docs/` y `.claude/skills/`.
+- Capas Domain / Application / Cli, con el prefijo `AiUnisys`.
+- Carpetas: `src/`, `data/`, `docs/` y `.claude/skills/`. Cómo compilar y ejecutar: [proceso](proceso.md#compilar-y-ejecutar).
 
-```bash
-winget install --id Microsoft.DotNet.SDK.10 -e
-dotnet build
-dotnet test
-dotnet run --project src/AiUnisys.Cli -- --help
-```
+## Pruebas
+
+- Por ahora sin pruebas.
+
+## Lint
+
+- Reglas de estilo en `.editorconfig`, aplicadas con `dotnet format`. Cómo ejecutarlo: [proceso](proceso.md#compilar-y-ejecutar).
 
 ## Abierto
 
-- [ ] ¿Dónde guarda la CLI el histórico ingerido (fichero, base de datos local u otro)?
-- [ ] ¿Nombres y parámetros exactos de los tres comandos?
-- [ ] ¿Qué entidades y capas? (M03 y M04)
+- [ ] ¿Qué entidades tiene cada capa? (M03 y M04)
+- [ ] ¿Cuándo añadimos pruebas y con qué herramienta?

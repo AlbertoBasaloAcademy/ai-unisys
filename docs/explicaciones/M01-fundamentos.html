@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M01 · Fundamentos — explicación</title>
+<style>
+  :root {
+    --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --bg: #ffffff;
+    --soft: #f6f8fa; --accent: #0b5cad; --accent-soft: #e8f1fb;
+    --green: #1a7f37; --green-soft: #e6f4ea; --amber: #9a6700; --amber-soft: #fff4d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #e6edf3; --muted: #9198a1; --line: #3d444d; --bg: #0d1117;
+      --soft: #161b22; --accent: #58a6ff; --accent-soft: #12263f;
+      --green: #3fb950; --green-soft: #12261b; --amber: #d29922; --amber-soft: #2b2111;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  .kicker { margin: 0; color: var(--muted); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: .3rem 0 .4rem; }
+  .lead { color: var(--muted); margin: 0 0 1.8rem; }
+  h2 { font-size: 1.1rem; margin: 2.6rem 0 .9rem; display: flex; align-items: center; gap: .55rem; }
+  h2 .n {
+    display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%;
+    background: var(--accent); color: var(--bg); font-size: .85rem; font-variant-numeric: tabular-nums;
+  }
+  code {
+    font: .85em ui-monospace, "Cascadia Code", Consolas, monospace;
+    background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: .05em .3em;
+  }
+  a { color: var(--accent); }
+  .grid { display: grid; gap: .8rem; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .g4 { grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); }
+  .card {
+    border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1rem; background: var(--bg);
+  }
+  .card h3 { margin: 0 0 .4rem; font-size: .95rem; display: flex; align-items: center; gap: .4rem; }
+  .card ul { margin: .2rem 0 0; padding-left: 1.1rem; }
+  .card li { margin: .15rem 0; }
+  .card .ico { font-size: 1.15rem; }
+  .before { background: var(--soft); }
+  .after { border-color: var(--green); background: var(--green-soft); }
+  .tag {
+    display: inline-block; font-size: .72rem; font-weight: 600; padding: .1rem .5rem; border-radius: 99px;
+    background: var(--accent-soft); color: var(--accent); margin-right: .25rem;
+  }
+  .tag.green { background: var(--green-soft); color: var(--green); }
+  .tag.amber { background: var(--amber-soft); color: var(--amber); }
+  .why {
+    margin-top: .8rem; padding: .5rem .8rem; border-left: 3px solid var(--accent);
+    background: var(--accent-soft); border-radius: 0 6px 6px 0; font-size: .92rem;
+  }
+  .why b { color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chip {
+    border: 1px solid var(--line); border-radius: 99px; padding: .3rem .8rem; background: var(--soft); font-size: .9rem;
+  }
+  .chip.open { border-color: var(--amber); background: var(--amber-soft); }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--fg); }
+  svg .box { fill: var(--soft); stroke: var(--line); stroke-width: 1.5; }
+  svg .hl { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+  svg .gr { fill: var(--green-soft); stroke: var(--green); stroke-width: 1.5; }
+  svg .arrow { stroke: var(--muted); stroke-width: 1.5; fill: none; marker-end: url(#tip); }
+  svg .tipfill { fill: var(--muted); }
+  svg .small { font-size: 11px; fill: var(--muted); }
+  svg .line { stroke: var(--line); stroke-width: 3; }
+  svg .acc { stroke: var(--accent); }
+  svg .dot { fill: var(--accent); }
+  svg .dotm { fill: var(--green); }
+  footer { margin-top: 3rem; color: var(--muted); font-size: .8rem; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <p class="kicker">Módulo M01 · rama <code>M01-fundamentos</code></p>
+  <h1>Fundamentos: del repo semilla a un proyecto con reglas</h1>
+  <p class="lead">El módulo deja decidido el problema y prepara las instrucciones del agente, el código y el flujo de git.</p>
+</header>
+
+<!-- 1. Recorrido -->
+<h2><span class="n">1</span>El recorrido del módulo</h2>
+<svg viewBox="0 0 920 150" role="img" aria-label="Línea de tiempo del módulo M01">
+  <line class="line" x1="40" y1="60" x2="880" y2="60"/>
+  <line class="line acc" x1="40" y1="60" x2="880" y2="60" stroke-dasharray="0"/>
+  <g>
+    <circle class="dot" cx="60" cy="60" r="9"/>
+    <text x="60" y="35" text-anchor="middle" font-size="20">🌱</text>
+    <text x="60" y="92" text-anchor="middle" font-size="13" font-weight="600">Semilla</text>
+    <text x="60" y="110" text-anchor="middle" class="small">docs en borrador</text>
+  </g>
+  <g>
+    <circle class="dot" cx="200" cy="60" r="9"/>
+    <text x="200" y="35" text-anchor="middle" font-size="20">🤝</text>
+    <text x="200" y="92" text-anchor="middle" font-size="13" font-weight="600">Reunión</text>
+    <text x="200" y="110" text-anchor="middle" class="small">2026-12-09</text>
+  </g>
+  <g>
+    <circle class="dot" cx="340" cy="60" r="9"/>
+    <text x="340" y="35" text-anchor="middle" font-size="20">🤖</text>
+    <text x="340" y="92" text-anchor="middle" font-size="13" font-weight="600">AGENTS.md</text>
+    <text x="340" y="110" text-anchor="middle" class="small">instrucciones</text>
+  </g>
+  <g>
+    <circle class="dot" cx="480" cy="60" r="9"/>
+    <text x="480" y="35" text-anchor="middle" font-size="20">🇪🇸</text>
+    <text x="480" y="92" text-anchor="middle" font-size="13" font-weight="600">Español</text>
+    <text x="480" y="110" text-anchor="middle" class="small">docs renombrados</text>
+  </g>
+  <g>
+    <circle class="dot" cx="620" cy="60" r="9"/>
+    <text x="620" y="35" text-anchor="middle" font-size="20">👋</text>
+    <text x="620" y="92" text-anchor="middle" font-size="13" font-weight="600">Hola mundo</text>
+    <text x="620" y="110" text-anchor="middle" class="small">.NET 10</text>
+  </g>
+  <g>
+    <circle class="dot" cx="760" cy="60" r="9"/>
+    <text x="760" y="35" text-anchor="middle" font-size="20">🧩</text>
+    <text x="760" y="92" text-anchor="middle" font-size="13" font-weight="600">Skills</text>
+    <text x="760" y="110" text-anchor="middle" class="small">guardar · combinar</text>
+  </g>
+  <g>
+    <circle class="dotm" cx="870" cy="60" r="11"/>
+    <text x="870" y="35" text-anchor="middle" font-size="20">🔀</text>
+    <text x="870" y="92" text-anchor="middle" font-size="13" font-weight="600">main</text>
+    <text x="870" y="110" text-anchor="middle" class="small">3 merges</text>
+  </g>
+</svg>
+
+<!-- 2. Antes / después -->
+<h2><span class="n">2</span>Antes y después</h2>
+<div class="grid g2">
+  <div class="card before">
+    <h3><span class="ico">📄</span> Antes: semilla</h3>
+    <ul>
+      <li><code>brief</code>, <code>blueprint</code>, <code>playbook</code>, <code>glossary</code></li>
+      <li>Ideas de partida marcadas como ejemplo</li>
+      <li>Sin instrucciones para el agente</li>
+      <li>Sin código</li>
+    </ul>
+  </div>
+  <div class="card after">
+    <h3><span class="ico">✅</span> Después: cierre de M01</h3>
+    <ul>
+      <li><a href="../producto.md">producto</a>, <a href="../tecnologia.md">tecnologia</a>, <a href="../proceso.md">proceso</a>, <a href="../glosario.md">glosario</a> con decisiones</li>
+      <li><a href="../../AGENTS.md"><code>AGENTS.md</code></a> + <code>CLAUDE.md</code></li>
+      <li><code>AiUnisys.slnx</code> que compila</li>
+      <li>Skills <code>guardar</code> y <code>combinar</code></li>
+    </ul>
+  </div>
+</div>
+
+<!-- 3. Reunión -->
+<h2><span class="n">3</span>La reunión de arranque fija el problema</h2>
+<p><b>Objetivo:</b> estimar la duración de una tarea nueva con el histórico de tareas terminadas.</p>
+<div class="grid g4">
+  <div class="card">
+    <h3><span class="ico">🎯</span> <a href="../producto.md">Producto</a></h3>
+    <ul><li>Entrada: CSV del histórico</li><li>CSV ficticio sin datos reales</li><li>Ingerir · métricas · estimar</li></ul>
+  </div>
+  <div class="card">
+    <h3><span class="ico">⚙️</span> <a href="../tecnologia.md">Tecnología</a></h3>
+    <ul><li>CLI en C#</li><li>Tres comandos</li><li>Una skill de Claude la llama</li></ul>
+  </div>
+  <div class="card">
+    <h3><span class="ico">🔁</span> <a href="../proceso.md">Proceso</a></h3>
+    <ul><li>Git</li><li>Una rama por módulo</li><li>Conventional Commits</li></ul>
+  </div>
+  <div class="card">
+    <h3><span class="ico">📖</span> <a href="../glosario.md">Glosario</a></h3>
+    <ul><li>tarea · duración · histórico</li><li>ingesta · categoría · clasificación</li><li>métrica · estimación</li></ul>
+  </div>
+</div>
+
+<p style="margin-top:1.4rem"><b>El reparto del trabajo</b></p>
+<svg viewBox="0 0 860 150" role="img" aria-label="La skill clasifica la tarea con un LLM y la CLI calcula la estimación">
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="tipfill"/>
+    </marker>
+  </defs>
+  <rect class="box" x="10" y="45" width="140" height="60" rx="8"/>
+  <text x="80" y="72" text-anchor="middle" font-size="13" font-weight="600">Tarea nueva</text>
+  <text x="80" y="90" text-anchor="middle" class="small">descripción</text>
+
+  <rect class="hl" x="210" y="30" width="190" height="90" rx="8"/>
+  <text x="305" y="58" text-anchor="middle" font-size="14" font-weight="600">Skill + LLM</text>
+  <text x="305" y="80" text-anchor="middle" font-size="13">clasifica</text>
+  <text x="305" y="100" text-anchor="middle" class="small">necesita juicio</text>
+
+  <rect class="gr" x="480" y="30" width="190" height="90" rx="8"/>
+  <text x="575" y="58" text-anchor="middle" font-size="14" font-weight="600">CLI en C#</text>
+  <text x="575" y="80" text-anchor="middle" font-size="13">calcula</text>
+  <text x="575" y="100" text-anchor="middle" class="small">exacto y repetible</text>
+
+  <rect class="box" x="730" y="45" width="120" height="60" rx="8"/>
+  <text x="790" y="80" text-anchor="middle" font-size="13" font-weight="600">Estimación</text>
+
+  <path class="arrow" d="M150,75 L207,75"/>
+  <path class="arrow" d="M400,75 L477,75"/>
+  <text x="438" y="66" text-anchor="middle" class="small">categoría</text>
+  <path class="arrow" d="M670,75 L727,75"/>
+  <text x="575" y="142" text-anchor="middle" class="small">+ histórico (CSV)</text>
+  <path class="arrow" d="M575,140 L575,123" style="marker-end:none"/>
+</svg>
+
+<!-- 4-6. Tres pasos -->
+<h2><span class="n">4</span>Tres pasos de preparación</h2>
+<div class="grid g4" style="grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));">
+  <div class="card">
+    <h3><span class="ico">🤖</span> Instrucciones del agente</h3>
+    <ul>
+      <li><code>AGENTS.md</code>: qué es, cuatro docs, dos reglas</li>
+      <li><code>CLAUDE.md</code> = <code>@AGENTS.md</code></li>
+    </ul>
+    <div class="why"><b>Por qué:</b> sin instrucciones, el agente supone lo que no lee. Un archivo sirve a varios harness.</div>
+  </div>
+  <div class="card">
+    <h3><span class="ico">🇪🇸</span> Documentos en español</h3>
+    <ul>
+      <li>brief → <code>producto</code></li>
+      <li>blueprint → <code>tecnologia</code></li>
+      <li>playbook → <code>proceso</code></li>
+      <li>glossary → <code>glosario</code></li>
+    </ul>
+    <div class="why"><b>Regla:</b> español, salvo el código y los comandos.</div>
+  </div>
+  <div class="card">
+    <h3><span class="ico">👋</span> Hola mundo</h3>
+    <ul>
+      <li><code>AiUnisys.slnx</code></li>
+      <li><code>src/AiUnisys.Cli</code> · net10.0</li>
+      <li>Escribe <code>Hola, ai-unisys</code></li>
+      <li><code>.gitignore</code>: <code>bin/</code> <code>obj/</code> <code>.vs/</code></li>
+    </ul>
+    <div class="why"><b>Por qué:</b> probar la cadena completa sin funcionalidad.</div>
+  </div>
+</div>
+
+<!-- 5. Skills -->
+<h2><span class="n">5</span>Dos skills para el flujo de git</h2>
+<div class="grid g2">
+  <div class="card">
+    <h3><span class="ico">💾</span> <a href="../../.claude/skills/guardar/SKILL.md">/guardar</a></h3>
+    <p style="margin:.2rem 0 .5rem"><span class="tag green">modelo o usuario</span><span class="tag">frecuente</span></p>
+    <ul>
+      <li>Revisa cambios y avisa de binarios y secretos</li>
+      <li>Un commit por tipo: <code>tipo(ámbito): resumen #id</code></li>
+      <li>Push de la rama</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3><span class="ico">🔀</span> <a href="../../.claude/skills/combinar/SKILL.md">/combinar</a></h3>
+    <p style="margin:.2rem 0 .5rem"><span class="tag amber">solo usuario</span><span class="tag">cierra módulo</span></p>
+    <ul>
+      <li>Commits de la rama agrupados por tipo</li>
+      <li><code>merge --no-ff</code> en <code>main</code> y push</li>
+      <li>Puede abrir la rama siguiente</li>
+    </ul>
+  </div>
+</div>
+<div class="why"><b>Por qué:</b> guardar es de bajo riesgo, así que el modelo la reconoce solo. Combinar cierra un módulo, así que lo decide una persona (<code>disable-model-invocation: true</code>). En M01 las dos esperan aprobación. Ninguna fuerza el push.</div>
+
+<!-- 6. Cómo encaja -->
+<h2><span class="n">6</span>Cómo encaja</h2>
+<svg viewBox="0 0 680 250" role="img" aria-label="Flujo: documentos, AGENTS.md, agente, skills guardar y combinar, rama del módulo y main">
+  <rect class="box" x="10" y="20" width="160" height="110" rx="8"/>
+  <text x="90" y="44" text-anchor="middle" font-weight="600" font-size="14">docs/</text>
+  <text x="90" y="66" text-anchor="middle" font-size="13">producto</text>
+  <text x="90" y="84" text-anchor="middle" font-size="13">tecnologia</text>
+  <text x="90" y="102" text-anchor="middle" font-size="13">proceso</text>
+  <text x="90" y="120" text-anchor="middle" font-size="13">glosario</text>
+  <rect class="box" x="225" y="45" width="130" height="60" rx="8"/>
+  <text x="290" y="72" text-anchor="middle" font-weight="600" font-size="14">AGENTS.md</text>
+  <text x="290" y="91" text-anchor="middle" class="small">CLAUDE.md lo importa</text>
+  <rect class="hl" x="410" y="45" width="110" height="60" rx="8"/>
+  <text x="465" y="80" text-anchor="middle" font-weight="600" font-size="14">Agente</text>
+  <rect class="box" x="565" y="20" width="105" height="45" rx="8"/>
+  <text x="617" y="47" text-anchor="middle" font-size="13">/guardar</text>
+  <rect class="box" x="565" y="85" width="105" height="45" rx="8"/>
+  <text x="617" y="112" text-anchor="middle" font-size="13">/combinar</text>
+  <path class="arrow" d="M170,75 L222,75"/>
+  <text x="196" y="68" text-anchor="middle" class="small">remite</text>
+  <path class="arrow" d="M355,75 L407,75"/>
+  <text x="381" y="68" text-anchor="middle" class="small">lee</text>
+  <path class="arrow" d="M520,65 L562,45"/>
+  <path class="arrow" d="M520,85 L562,105"/>
+  <line class="line" x1="40" y1="205" x2="650" y2="205"/>
+  <text x="40" y="232" class="small">main</text>
+  <path d="M120,205 C150,170 170,170 200,170 L470,170 C500,170 520,170 550,205" fill="none" stroke="var(--accent)" stroke-width="3"/>
+  <text x="335" y="162" text-anchor="middle" font-size="13">M01-fundamentos · commits con /guardar</text>
+  <circle class="dotm" cx="550" cy="205" r="6"/>
+  <text x="550" y="232" text-anchor="middle" class="small">merge --no-ff con /combinar</text>
+  <path class="arrow" d="M617,130 L560,195"/>
+</svg>
+
+<!-- 7. Herencia -->
+<h2><span class="n">7</span>Qué hereda M02</h2>
+<div class="grid g2">
+  <div>
+    <p style="margin:.2rem 0 .5rem"><b>✅ Listo para usar</b></p>
+    <div class="chips">
+      <span class="chip">Solución .NET en <code>src/AiUnisys.Cli</code></span>
+      <span class="chip"><code>/guardar</code> y <code>/combinar</code></span>
+      <span class="chip">Prácticas en <a href="../../curso/M01/">curso/M01/</a></span>
+    </div>
+  </div>
+  <div>
+    <p style="margin:.2rem 0 .5rem"><b>❓ Preguntas abiertas</b></p>
+    <div class="chips">
+      <span class="chip open">Columnas del CSV</span>
+      <span class="chip open">Categorías</span>
+      <span class="chip open">Métricas</span>
+      <span class="chip open">Almacén del histórico</span>
+      <span class="chip open">Nombres de los comandos</span>
+    </div>
+  </div>
+</div>
+<p class="small" style="color:var(--muted);font-size:.85rem;margin-top:.9rem">Al empezar M02, las dos skills dejaron de esperar aprobación.</p>
+
+<footer>Explicación hecha con el historial y los archivos del repo en la rama <code>M01-fundamentos</code>.</footer>
+
+</main>
+</body>
+</html>
