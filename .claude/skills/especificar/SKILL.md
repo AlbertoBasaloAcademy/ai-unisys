@@ -1,13 +1,13 @@
 ---
 name: especificar
-description: Especifica un paso del roadmap por fases, con preguntas cerradas, y escribe el acuerdo según el camino elegido (Spec-less, Spec-first o Spec-anchored).
+description: Especifica un paso del roadmap por fases (problema, solución y verificación), con preguntas cerradas, y escribe el acuerdo según el camino elegido (Spec-less, Spec-first o Spec-anchored).
 disable-model-invocation: true
 argument-hint: '<fase> <paso>'
 ---
 
 # Especificar
 
-Uso: `/especificar <fase> <paso>`. Fases disponibles: `problema` y `solucion`.
+Uso: `/especificar <fase> <paso>`. Fases disponibles: `problema`, `solucion` y `verificacion`.
 
 ## Antes de empezar
 
@@ -66,6 +66,22 @@ La relación es n:m. Una petición puede afectar a varias specs. Una spec puede 
 7. Actualiza solo la sección Solución de cada spec afectada. No cambies Problema ni las peticiones. En Spec-less, sigue en el chat.
 8. Enlaza los documentos pertinentes; no los copies.
 
+## Fase verificacion
+
+1. Exige una solución acordada: la sección Solución de la spec o, en Spec-less, el acuerdo del chat. Si no la hay, para y pide `/especificar solucion <paso>`.
+2. Saca los requisitos del contrato, de los errores y de los resultados previos de la Solución. No inventes requisitos.
+3. Escribe cada requisito con la sintaxis EARS. Las palabras clave van en inglés y el texto, en español:
+   - Siempre: `El comando <respuesta>`.
+   - Evento: `WHEN <evento> THEN <respuesta>`.
+   - Estado: `WHILE <estado> THEN <respuesta>`.
+   - Error: `IF <condición no deseada> THEN <respuesta>`.
+   - Opción: `WHERE <opción> THEN <respuesta>`.
+4. Escribe cada requisito como una casilla con su ID. Ejemplo: ``- [ ] `R1` IF el JSON está dañado THEN el comando muestra el motivo en la salida de error``.
+5. Numera los IDs de forma correlativa, de `R1` a `R9`. Al reanudar, conserva los IDs y las casillas marcadas.
+6. Si salen más de 9 requisitos, para antes de escribirlos. Propón dividir la spec y ofrece cómo dividirla, con una pregunta cerrada.
+7. Si falta un dato para escribir un requisito, pregunta como en la fase problema. Las respuestas abiertas van en «Abierto», dentro de Verificación.
+8. Escribe solo la sección `## Verificación`, la última de la spec. No cambies Problema, Solución ni las peticiones. En Spec-less, deja la lista en el chat.
+
 ## Al acabar la fase
 
 1. Muestra el diff y los archivos nuevos.
@@ -73,6 +89,6 @@ La relación es n:m. Una petición puede afectar a varias specs. Una spec puede 
 
 ## Reglas
 
-- Usa solo los términos del glosario.
+- Usa solo los términos del glosario, también en los requisitos. Por ejemplo, «desarrollador», no «usuario».
 - No inventes requisitos ni copies datos de ejemplo. Enlaza los documentos en vez de copiarlos.
 - No hagas commit.
