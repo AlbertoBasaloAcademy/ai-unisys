@@ -1,28 +1,30 @@
 # Daily
 
-> Cierre del 2026-12-10. Rama: `M02-analisis`.
+> Cierre del 2026-12-14. Rama: `M03-especificaciones`.
 
 ## Hecho
 
-- Documentación completa: [producto](producto.md), [tecnología](tecnologia.md), [proceso](proceso.md), [glosario](glosario.md), [modelo de datos](modelo-datos.md), [arquitectura](arquitectura.md) y [decisiones](decisiones.md).
-- Prototipo de la CLI en [Program.cs](../src/AiUnisys.Cli/Program.cs): lee el histórico en CSV, calcula la mediana por categoría y da la estimación de la categoría pedida. Valida la categoría y lista las válidas.
-- La CLI compila. Los errores de [errores.md](errores.md) ya están corregidos.
-- Skills nuevas o cambiadas: `estimar` (pasa la categoría a la CLI y el modelo la puede invocar), `cerrar` y `explicar`.
-- Sin guardar: la skill `cerrar` escribe ahora en `docs/daily.md`, no en `docs/progreso.md`.
+- `M02-analisis` está combinada en `main`.
+- Hay una skill nueva, `especificar`, con tres fases: `problema`, `solucion` y `verificacion`. También tiene tres caminos: Spec-less, Spec-first y Spec-anchored. La [verificación](../.claude/skills/especificar/SKILL.md#fase-verificacion) usa EARS oficial, con 9 requisitos como tope.
+- Specs de los pasos 1 a 3 del [roadmap](proceso.md#roadmap):
+  - [S0001](specs/S0001.comando-ingerir/S0001.comando-ingerir.spec.md) tiene Problema y Solución.
+  - [S0002](specs/S0002.comando-categorias/S0002.comando-categorias.spec.md) y [S0003](specs/S0003.comando-metricas/S0003.comando-metricas.spec.md) también tienen Verificación.
+- Hay tres [peticiones](peticiones/) de `metricas`. «Petición» sustituye a «intent» en el [glosario](glosario.md).
+- Sin guardar: la explicación del módulo, [M03-especificaciones.html](explicaciones/M03-especificaciones.html).
 
 ## Siguiente
 
-- Guardar el cambio de la skill `cerrar` y este cierre.
-- Seguir el roadmap de [proceso](proceso.md#roadmap): convertir el prototipo en los comandos `ingerir`, `categorias`, `metricas` y `estimar`.
-- Al terminar el módulo, combinar `M02-analisis` en `main` y añadir su línea al changelog.
-- Empezar el módulo `M03-Especificaciones` y seguir con el curso
+- Revisar y guardar la explicación de M03.
+- Crear plantillas para la skill `especificar`: la spec y la petición.
+- Escribir los escenarios en Gherkin, en archivos `.feature`, para los requisitos de S0002 y S0003.
+- Escribir la Verificación de S0001.
 
 ## Bloqueos
 
-Necesitamos un CSV de ejemplo con datos realistas.
+- Ninguno.
 
 ## Preguntas
 
-- El prototipo lee el CSV en cada ejecución, pero la [decisión](decisiones.md#almacén-del-histórico-json-no-base-de-datos) dice que la ingesta guarda el histórico en JSON. ¿Cuándo aplicamos esa decisión?
-- La skill `estimar` aún no clasifica la tarea ni corrige por dificultad, como pide la [decisión del reparto](decisiones.md#reparto-del-trabajo-entre-la-skill-y-la-cli).
-- Siguen abiertos los puntos de [proceso](proceso.md#abierto).
+- «Media» no está en el glosario ni en las reglas de negocio, y S0003 la usa ([abierto](specs/S0003.comando-metricas/S0003.comando-metricas.spec.md#abierto)).
+- El [changelog](proceso.md#changelog) no tiene la línea de M02, aunque la rama ya está en `main`.
+- ¿Dónde van los `.feature`: junto a cada spec o en una carpeta común?
