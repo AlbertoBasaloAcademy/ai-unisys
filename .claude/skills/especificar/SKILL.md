@@ -7,7 +7,7 @@ argument-hint: '<fase> <paso>'
 
 # Especificar
 
-Uso: `/especificar <fase> <paso>`. Fases disponibles: `problema`.
+Uso: `/especificar <fase> <paso>`. Fases disponibles: `problema` y `solucion`.
 
 ## Antes de empezar
 
@@ -54,6 +54,17 @@ La relación es n:m. Una petición puede afectar a varias specs. Una spec puede 
    - Spec-first: escribe el porqué y el alcance en la sección Problema de la spec.
    - Spec-anchored: escribe el porqué en la petición y el alcance en la sección Problema de cada spec afectada. Enlaza la petición y las specs entre sí, según [Peticiones y specs](#peticiones-y-specs-spec-anchored).
 6. El porqué explica qué necesidad cubre el paso y para quién. El alcance dice qué entra y qué no entra.
+
+## Fase solucion
+
+1. Exige un problema acordado: la sección Problema de la spec o, en Spec-less, el acuerdo del chat. Si no lo hay, para y pide `/especificar problema <paso>`.
+2. Antes de proponer cambios, consulta el [glosario](../../../docs/glosario.md), el [E-R](../../../docs/modelo-datos.md), el [C4](../../../docs/arquitectura.md) y los [ADR](../../../docs/decisiones.md).
+3. Define el contrato. Compara las opciones de entradas, transformaciones y salidas, con sus ventajas y costes.
+4. Pregunta por los errores y por los resultados previos: qué ve el desarrollador cuando algo falla y qué pasa con lo que ya existía.
+5. Pregunta como en la fase problema: una pregunta cerrada cada vez, ordenadas por impacto, con la opción recomendada primero. Admite respuestas delegadas y abiertas. Las abiertas van en «Abierto», dentro de Solución.
+6. Esboza en dos frases cómo cumplir el contrato. No escribas código ni un plan de tareas.
+7. Actualiza solo la sección Solución de cada spec afectada. No cambies Problema ni las peticiones. En Spec-less, sigue en el chat.
+8. Enlaza los documentos pertinentes; no los copies.
 
 ## Al acabar la fase
 
