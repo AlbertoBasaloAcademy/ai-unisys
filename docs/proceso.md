@@ -27,9 +27,9 @@ dotnet run --project src/AiUnisys.Cli -- --help
 
 ## Roadmap
 
-1. Comando `ingerir`.
-2. Comando `categorias`.
-3. Comando `metricas`.
+1. Comando `ingerir`. Camino: Spec-first ([S0001](specs/S0001.comando-ingerir/S0001.comando-ingerir.spec.md)).
+2. Comando `categorias`. Camino: Spec-first, anclada a [I0003](intents/I0003.precision-de-las-metricas.intent.md) ([S0002](specs/S0002.comando-categorias/S0002.comando-categorias.spec.md)).
+3. Comando `metricas`. Camino: Spec-anchored ([I0001](intents/I0001.comando-metricas.intent.md), [I0002](intents/I0002.dispersion-por-categoria.intent.md), [I0003](intents/I0003.precision-de-las-metricas.intent.md), [S0003](specs/S0003.comando-metricas/S0003.comando-metricas.spec.md)).
 4. Comando `estimar`.
 5. Skill que clasifica la tarea y llama a la CLI.
 
