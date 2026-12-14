@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M02 · Análisis — explicación</title>
+<style>
+  :root {
+    --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --bg: #ffffff;
+    --soft: #f6f8fa; --accent: #0b5cad; --accent-soft: #e8f1fb;
+    --green: #1a7f37; --green-soft: #e6f4ea; --amber: #9a6700; --amber-soft: #fff4d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #e6edf3; --muted: #9198a1; --line: #3d444d; --bg: #0d1117;
+      --soft: #161b22; --accent: #58a6ff; --accent-soft: #12263f;
+      --green: #3fb950; --green-soft: #12261b; --amber: #d29922; --amber-soft: #2b2111;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  .kicker { margin: 0; color: var(--muted); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: .3rem 0 .4rem; }
+  .lead { color: var(--muted); margin: 0 0 1.8rem; }
+  h2 { font-size: 1.1rem; margin: 2.6rem 0 .9rem; display: flex; align-items: center; gap: .55rem; }
+  h2 .n {
+    display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%;
+    background: var(--accent); color: var(--bg); font-size: .85rem; font-variant-numeric: tabular-nums;
+  }
+  code {
+    font: .85em ui-monospace, "Cascadia Code", Consolas, monospace;
+    background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: .05em .3em;
+  }
+  a { color: var(--accent); }
+  .grid { display: grid; gap: .8rem; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .card {
+    border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1rem; background: var(--bg);
+  }
+  .card h3 { margin: 0 0 .4rem; font-size: .95rem; display: flex; align-items: center; gap: .4rem; }
+  .card p { margin: .2rem 0; }
+  .card ul { margin: .2rem 0 0; padding-left: 1.1rem; }
+  .card li { margin: .15rem 0; }
+  .before { background: var(--soft); }
+  .after { border-color: var(--green); background: var(--green-soft); }
+  .tag {
+    display: inline-block; font-size: .72rem; font-weight: 600; padding: .1rem .5rem; border-radius: 99px;
+    background: var(--accent-soft); color: var(--accent); margin-right: .25rem;
+  }
+  .tag.green { background: var(--green-soft); color: var(--green); }
+  .tag.amber { background: var(--amber-soft); color: var(--amber); }
+  .why {
+    margin-top: .8rem; padding: .5rem .8rem; border-left: 3px solid var(--accent);
+    background: var(--accent-soft); border-radius: 0 6px 6px 0; font-size: .92rem;
+  }
+  .why b { color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chip {
+    border: 1px solid var(--line); border-radius: 99px; padding: .3rem .8rem; background: var(--soft); font-size: .9rem;
+  }
+  .chip.open { border-color: var(--amber); background: var(--amber-soft); }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--fg); }
+  svg .box { fill: var(--soft); stroke: var(--line); stroke-width: 1.5; }
+  svg .hl { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+  svg .gr { fill: var(--green-soft); stroke: var(--green); stroke-width: 1.5; }
+  svg .am { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 1.5; }
+  svg .frame { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 6 4; }
+  svg .arrow { stroke: var(--muted); stroke-width: 1.5; fill: none; marker-end: url(#tip); }
+  svg .tipfill { fill: var(--muted); }
+  svg .small { font-size: 11px; fill: var(--muted); }
+  svg .line { stroke: var(--accent); stroke-width: 3; }
+  svg .dot { fill: var(--accent); }
+  footer { margin-top: 3rem; color: var(--muted); font-size: .8rem; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <p class="kicker">Módulo M02 · rama <code>M02-analisis</code> · combinada en <code>main</code></p>
+  <h1>Análisis: de un problema decidido a un plan con reglas y un prototipo</h1>
+  <p class="lead">El módulo cierra las preguntas del arranque. Deja reglas de negocio, diseño y decisiones por escrito. Después prueba la idea con un prototipo y una skill que lo llama.</p>
+</header>
+
+<!-- 1. Recorrido -->
+<h2><span class="n">1</span>El recorrido del módulo</h2>
+<svg viewBox="0 0 920 140" role="img" aria-label="Línea de tiempo del módulo M02">
+  <line class="line" x1="60" y1="55" x2="860" y2="55"/>
+  <g text-anchor="middle">
+    <circle class="dot" cx="60" cy="55" r="9"/>
+    <text x="60" y="30" font-size="20">🔧</text>
+    <text x="60" y="87" font-size="13" font-weight="600">Ajustes</text>
+    <text x="60" y="105" class="small">guardar, combinar</text>
+
+    <circle class="dot" cx="220" cy="55" r="9"/>
+    <text x="220" y="30" font-size="20">❓</text>
+    <text x="220" y="87" font-size="13" font-weight="600">Entrevista</text>
+    <text x="220" y="105" class="small">/analizar</text>
+
+    <circle class="dot" cx="380" cy="55" r="9"/>
+    <text x="380" y="30" font-size="20">📐</text>
+    <text x="380" y="87" font-size="13" font-weight="600">Diseño</text>
+    <text x="380" y="105" class="small">/formalizar er · c4 · adr</text>
+
+    <circle class="dot" cx="540" cy="55" r="9"/>
+    <text x="540" y="30" font-size="20">🧪</text>
+    <text x="540" y="87" font-size="13" font-weight="600">Prototipo</text>
+    <text x="540" y="105" class="small">CLI + /compilar</text>
+
+    <circle class="dot" cx="700" cy="55" r="9"/>
+    <text x="700" y="30" font-size="20">🤖</text>
+    <text x="700" y="87" font-size="13" font-weight="600">Skill</text>
+    <text x="700" y="105" class="small">/estimar</text>
+
+    <circle class="dot" cx="860" cy="55" r="9"/>
+    <text x="860" y="30" font-size="20">📝</text>
+    <text x="860" y="87" font-size="13" font-weight="600">Cierre</text>
+    <text x="860" y="105" class="small">/cerrar · /explicar</text>
+  </g>
+</svg>
+<p>El orden va de lo abstracto a lo concreto. Primero se fija <em>qué</em> se construye, luego <em>cómo</em> encajan las piezas y al final se ejecuta código real.</p>
+
+<!-- 2. Entrevista -->
+<h2><span class="n">2</span>Una entrevista que rellena los documentos</h2>
+<p>La skill <a href="../../.claude/skills/analizar/SKILL.md"><code>analizar</code></a> lee los documentos y el código y busca huecos. Hace una pregunta cerrada cada vez, con la opción recomendada primero. Escribe cada respuesta en cuanto llega.</p>
+<div class="grid g2">
+  <div class="card before">
+    <h3><span class="tag amber">Antes</span> Preguntas abiertas del arranque</h3>
+    <ul>
+      <li>¿Qué columnas tiene el CSV del histórico?</li>
+      <li>¿Qué categorías usa la clasificación?</li>
+      <li>¿Qué métricas necesita el equipo?</li>
+      <li>¿Dónde guarda la CLI el histórico?</li>
+      <li>¿Nombres y parámetros de los comandos?</li>
+    </ul>
+  </div>
+  <div class="card after">
+    <h3><span class="tag green">Después</span> Respuestas escritas</h3>
+    <ul>
+      <li>Columnas <code>id</code>, <code>description</code>, <code>category</code>, <code>duration</code>.</li>
+      <li>Las categorías salen del propio histórico.</li>
+      <li>Métrica: mediana de la duración por categoría.</li>
+      <li>Histórico en <code>data/historico.json</code>.</li>
+      <li>Comandos <code>ingerir</code>, <code>categorias</code>, <code>metricas</code>, <code>estimar</code>.</li>
+    </ul>
+  </div>
+</div>
+<table style="margin-top:1rem">
+  <tr><th>Documento</th><th>Qué guarda</th></tr>
+  <tr><td><a href="../producto.md">producto.md</a></td><td>Usuario, entrada y reglas de negocio.</td></tr>
+  <tr><td><a href="../tecnologia.md">tecnologia.md</a></td><td>Formato del CSV, comandos, almacén, arquitectura, pruebas y lint. Solo el rumbo.</td></tr>
+  <tr><td><a href="../proceso.md">proceso.md</a></td><td>Cómo compilar y ejecutar, roadmap y changelog.</td></tr>
+  <tr><td><a href="../glosario.md">glosario.md</a></td><td>Términos nuevos: desarrollador, gestor de tareas, dificultad, factor, estimación corregida y mediana.</td></tr>
+</table>
+<div class="why"><b>Por qué.</b> Cada dato vive en un solo documento y los demás enlazan. Así no hay dos versiones de la misma regla. Lo que falta queda en «Abierto», no se inventa.</div>
+
+<!-- 3. Reglas -->
+<h2><span class="n">3</span>Las reglas de la estimación</h2>
+<p>La regla central es simple: la estimación es la mediana de la categoría. La dificultad la corrige después.</p>
+<svg viewBox="0 0 920 150" role="img" aria-label="Cálculo de la estimación corregida">
+  <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="tipfill" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <rect class="box" x="10" y="35" width="170" height="70" rx="8"/>
+  <text x="95" y="65" text-anchor="middle" font-size="14" font-weight="600">Histórico</text>
+  <text x="95" y="85" text-anchor="middle" class="small">duraciones de la categoría</text>
+  <path class="arrow" d="M180,70 L240,70"/>
+  <rect class="hl" x="245" y="35" width="190" height="70" rx="8"/>
+  <text x="340" y="62" text-anchor="middle" font-size="14" font-weight="600">Estimación</text>
+  <text x="340" y="82" text-anchor="middle" class="small">mediana, en horas enteras</text>
+  <text x="340" y="125" text-anchor="middle" class="small">la calcula la CLI</text>
+  <path class="arrow" d="M435,70 L495,70"/>
+  <rect class="am" x="500" y="35" width="170" height="70" rx="8"/>
+  <text x="585" y="58" text-anchor="middle" font-size="14" font-weight="600">× factor</text>
+  <text x="585" y="78" text-anchor="middle" class="small">fácil 0,75 · normal 1</text>
+  <text x="585" y="94" text-anchor="middle" class="small">difícil 1,5</text>
+  <path class="arrow" d="M670,70 L730,70"/>
+  <rect class="gr" x="735" y="35" width="175" height="70" rx="8"/>
+  <text x="822" y="62" text-anchor="middle" font-size="14" font-weight="600">Estimación corregida</text>
+  <text x="822" y="82" text-anchor="middle" class="small">redondeada a horas enteras</text>
+  <text x="680" y="125" text-anchor="middle" class="small">la calcula la skill</text>
+</svg>
+<div class="grid g3">
+  <div class="card"><h3>📏 Unidad</h3><p>Horas enteras, sin decimales.</p></div>
+  <div class="card"><h3>🚫 Sin datos</h3><p>Si la categoría no tiene tareas, la CLI no estima y muestra un error claro.</p></div>
+  <div class="card"><h3>📥 Ingesta</h3><p>Añade los ids nuevos y conserva los existentes. Salta las filas no válidas y avisa de cada una.</p></div>
+</div>
+<div class="why"><b>Por qué la mediana.</b> El glosario la define como el valor central de las duraciones ordenadas, y prohíbe «promedio». Todo el detalle está en <a href="../producto.md#reglas-de-negocio">las reglas de negocio</a>.</div>
+
+<!-- 4. Diseño -->
+<h2><span class="n">4</span>El diseño en tres documentos</h2>
+<p>La skill <a href="../../.claude/skills/formalizar/SKILL.md"><code>formalizar</code></a> rellena una plantilla (<code>er</code>, <code>c4</code> o <code>adr</code>) con lo que ya dicen los documentos. Si falta algo, pregunta.</p>
+<svg viewBox="0 0 920 250" role="img" aria-label="Contenedores de ai-unisys">
+  <rect class="box" x="10" y="95" width="150" height="60" rx="8"/>
+  <text x="85" y="122" text-anchor="middle" font-size="13" font-weight="600">Desarrollador</text>
+  <text x="85" y="140" text-anchor="middle" class="small">persona</text>
+
+  <rect class="frame" x="220" y="15" width="460" height="220" rx="12"/>
+  <text x="235" y="35" class="small">sistema ai-unisys</text>
+
+  <rect class="hl" x="250" y="50" width="160" height="60" rx="8"/>
+  <text x="330" y="76" text-anchor="middle" font-size="13" font-weight="600">Skill</text>
+  <text x="330" y="94" text-anchor="middle" class="small">Claude Code</text>
+
+  <rect class="hl" x="250" y="150" width="160" height="60" rx="8"/>
+  <text x="330" y="176" text-anchor="middle" font-size="13" font-weight="600">CLI</text>
+  <text x="330" y="194" text-anchor="middle" class="small">.NET 10</text>
+
+  <rect class="gr" x="490" y="150" width="160" height="60" rx="8"/>
+  <text x="570" y="176" text-anchor="middle" font-size="13" font-weight="600">Histórico</text>
+  <text x="570" y="194" text-anchor="middle" class="small">JSON local</text>
+
+  <rect class="box" x="750" y="50" width="160" height="60" rx="8"/>
+  <text x="830" y="76" text-anchor="middle" font-size="13" font-weight="600">Modelo · Claude</text>
+  <text x="830" y="94" text-anchor="middle" class="small">sistema externo</text>
+
+  <path class="arrow" d="M160,115 L248,85"/>
+  <text x="175" y="88" class="small">pide estimación</text>
+  <path class="arrow" d="M160,135 L248,175"/>
+  <text x="168" y="178" class="small">ingiere, métricas</text>
+  <path class="arrow" d="M410,80 L748,80"/>
+  <text x="560" y="72" text-anchor="middle" class="small">clasifica la tarea</text>
+  <path class="arrow" d="M330,110 L330,148"/>
+  <text x="338" y="134" class="small">categorías y estimación</text>
+  <path class="arrow" d="M410,180 L488,180"/>
+  <text x="449" y="172" text-anchor="middle" class="small">lee y guarda</text>
+</svg>
+<div class="grid g3">
+  <div class="card">
+    <h3>🗂️ <a href="../modelo-datos.md">Modelo del dominio</a></h3>
+    <p>Histórico, tarea y categoría. Métrica y estimación son valores calculados: no se guardan.</p>
+  </div>
+  <div class="card">
+    <h3>🧱 <a href="../arquitectura.md">Arquitectura C4</a></h3>
+    <p>Contexto y contenedores: la skill, la CLI y el histórico en JSON. El modelo y el gestor de tareas son externos.</p>
+  </div>
+  <div class="card">
+    <h3>⚖️ <a href="../decisiones.md">Decisiones (ADR)</a></h3>
+    <ul>
+      <li>CLI, no web ni API.</li>
+      <li>JSON, no base de datos.</li>
+      <li>El modelo clasifica; la CLI calcula.</li>
+    </ul>
+  </div>
+</div>
+<div class="why"><b>Por qué este reparto.</b> Clasificar texto libre pide un modelo. Calcular con el histórico pide un resultado exacto y repetible. Así la misma categoría da siempre la misma estimación, y la CLI funciona sin el modelo.</div>
+
+<!-- 5. Prototipo -->
+<h2><span class="n">5</span>Un prototipo para probar la idea</h2>
+<p><a href="../../src/AiUnisys.Cli/Program.cs">Program.cs</a> pasa de un «Hola» a un camino completo en un solo archivo. Lee un CSV, da la mediana por categoría y estima la categoría pedida.</p>
+<div class="grid g2">
+  <div class="card">
+    <h3>🧪 Qué hace</h3>
+    <ul>
+      <li>Lee <a href="../../datos/historico.csv">datos/historico.csv</a>: 20 tareas con <code>tarea</code>, <code>categoria</code> y <code>duracion</code>.</li>
+      <li>Muestra la mediana de cada categoría.</li>
+      <li>Escribe <code>Estimación (&lt;categoria&gt;): &lt;horas&gt;</code>.</li>
+      <li>Si la categoría falta o no existe, da un error y lista las válidas.</li>
+    </ul>
+  </div>
+  <div class="card before">
+    <h3>🚧 Qué no hace todavía</h3>
+    <ul>
+      <li>No tiene los comandos de <a href="../tecnologia.md#comandos-de-la-cli">tecnología</a>.</li>
+      <li>No guarda el histórico en JSON.</li>
+      <li>Usa otras columnas que el formato acordado.</li>
+      <li>No tiene capas ni pruebas.</li>
+    </ul>
+  </div>
+</div>
+<p>Durante el módulo, la compilación falló con tres errores. La skill <a href="../../.claude/skills/compilar/SKILL.md"><code>compilar</code></a> los explicó en <a href="../errores.md">errores.md</a>. Los tres venían de una sola causa: un nombre de variable distinto en dos líneas.</p>
+<div class="why"><b>Por qué un prototipo.</b> Comprueba que la cadena CSV → mediana → estimación funciona antes de construir la versión buena. El roadmap de <a href="../proceso.md#roadmap">proceso</a> construye después cada comando por separado.</div>
+
+<!-- 6. Skill estimar -->
+<h2><span class="n">6</span>La skill que llama a la CLI</h2>
+<svg viewBox="0 0 920 110" role="img" aria-label="Flujo de la skill estimar">
+  <rect class="box" x="10" y="25" width="170" height="60" rx="8"/>
+  <text x="95" y="52" text-anchor="middle" font-size="13" font-weight="600">/estimar backend</text>
+  <text x="95" y="70" text-anchor="middle" class="small">categoría como argumento</text>
+  <path class="arrow" d="M180,55 L255,55"/>
+  <rect class="hl" x="260" y="25" width="260" height="60" rx="8"/>
+  <text x="390" y="52" text-anchor="middle" font-size="13" font-weight="600">dotnet run … historico.csv backend</text>
+  <text x="390" y="70" text-anchor="middle" class="small">comando exacto, sin cambios</text>
+  <path class="arrow" d="M520,55 L595,55"/>
+  <rect class="gr" x="600" y="25" width="310" height="60" rx="8"/>
+  <text x="755" y="52" text-anchor="middle" font-size="13" font-weight="600">Una frase: mediana y estimación</text>
+  <text x="755" y="70" text-anchor="middle" class="small">usa los valores tal como salen</text>
+</svg>
+<p><a href="../../.claude/skills/estimar/SKILL.md"><code>estimar</code></a> no recalcula ni clasifica: solo ejecuta y explica. Si no hay categoría, la pide y para. El modelo también la puede invocar por su cuenta.</p>
+<div class="why"><b>Por qué.</b> Es la primera versión del contenedor «Skill» del diseño. El número sale siempre de la CLI; el modelo solo lo explica.</div>
+
+<!-- 7. Forma de trabajar -->
+<h2><span class="n">7</span>Cambios en la forma de trabajar</h2>
+<div class="grid g3">
+  <div class="card">
+    <h3>⏩ Menos esperas</h3>
+    <p><code>guardar</code> hace commit y <code>combinar</code> combina sin esperar aprobación. Los conflictos siguen parando el trabajo.</p>
+  </div>
+  <div class="card">
+    <h3>📋 Cierre diario</h3>
+    <p><code>cerrar</code> reescribe <a href="../daily.md">daily.md</a> con Hecho, Siguiente, Bloqueos y Preguntas. <code>AGENTS.md</code> pide leerlo al empezar.</p>
+  </div>
+  <div class="card">
+    <h3>🖼️ Explicación del módulo</h3>
+    <p><code>explicar</code> genera una página como esta en <code>docs/explicaciones/</code>. La primera fue la de <a href="M01-fundamentos.html">M01</a>.</p>
+  </div>
+</div>
+<div class="why"><b>Por qué.</b> Cada sesión empieza donde terminó la anterior, sin depender de la memoria del chat.</div>
+
+<!-- 8. Abierto -->
+<h2><span class="n">8</span>Qué queda abierto y qué sigue</h2>
+<div class="chips">
+  <span class="chip open">¿Spec-less, Spec-first o Spec-anchored?</span>
+  <span class="chip open">¿Qué hacemos con las specs al terminar?</span>
+  <span class="chip open">Crear el <code>.editorconfig</code></span>
+  <span class="chip open">¿Cuándo y con qué pruebas?</span>
+  <span class="chip open">¿Qué categorías tiene el CSV ficticio?</span>
+  <span class="chip open">¿Qué gestor de tareas y qué datos reales?</span>
+  <span class="chip open">Changelog sin la línea de M02</span>
+</div>
+<p>Las dos primeras preguntas abren el módulo siguiente, <code>M03-especificaciones</code>. Allí cada paso del roadmap recibe su especificación antes del código.</p>
+
+<footer>Fuentes: rama <code>M02-analisis</code> y su combinación en <code>main</code>; documentos de <code>docs/</code>, skills de <code>.claude/skills/</code> y <code>src/AiUnisys.Cli/Program.cs</code>.</footer>
+</main>
+</body>
+</html>
