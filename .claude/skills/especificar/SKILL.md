@@ -70,17 +70,19 @@ La relación es n:m. Una petición puede afectar a varias specs. Una spec puede 
 
 1. Exige una solución acordada: la sección Solución de la spec o, en Spec-less, el acuerdo del chat. Si no la hay, para y pide `/especificar solucion <paso>`.
 2. Saca los requisitos del contrato, de los errores y de los resultados previos de la Solución. No inventes requisitos.
-3. Escribe cada requisito con la sintaxis EARS. Las palabras clave van en inglés y el texto, en español:
-   - Siempre: `El comando <respuesta>`.
-   - Evento: `WHEN <evento> THEN <respuesta>`.
-   - Estado: `WHILE <estado> THEN <respuesta>`.
-   - Error: `IF <condición no deseada> THEN <respuesta>`.
-   - Opción: `WHERE <opción> THEN <respuesta>`.
-4. Escribe cada requisito como una casilla con su ID. Ejemplo: ``- [ ] `R1` IF el JSON está dañado THEN el comando muestra el motivo en la salida de error``.
-5. Numera los IDs de forma correlativa, de `R1` a `R9`. Al reanudar, conserva los IDs y las casillas marcadas.
-6. Si salen más de 9 requisitos, para antes de escribirlos. Propón dividir la spec y ofrece cómo dividirla, con una pregunta cerrada.
-7. Si falta un dato para escribir un requisito, pregunta como en la fase problema. Las respuestas abiertas van en «Abierto», dentro de Verificación.
-8. Escribe solo la sección `## Verificación`, la última de la spec. No cambies Problema, Solución ni las peticiones. En Spec-less, deja la lista en el chat.
+3. Escribe solo los requisitos necesarios. 9 es un tope, no un objetivo: si bastan 3, escribe 3. Cada requisito describe un comportamiento que se puede comprobar. No repitas lo que ya cubre otro requisito.
+4. Escribe todos los requisitos con una plantilla oficial de EARS. Las palabras clave (`WHEN`, `WHILE`, `IF`, `THEN`, `WHERE`, `SHALL`) van en inglés y en mayúsculas. El resto del texto va en español. Todo requisito lleva `SHALL`:
+   - Ubicuo (siempre): `El <sistema> SHALL <respuesta>`.
+   - Evento: `WHEN <disparador>, el <sistema> SHALL <respuesta>`.
+   - Estado: `WHILE <precondición>, el <sistema> SHALL <respuesta>`.
+   - No deseado: `IF <disparador>, THEN el <sistema> SHALL <respuesta>`.
+   - Opción: `WHERE <característica>, el <sistema> SHALL <respuesta>`.
+   - Complejo: combina los anteriores en este orden: `WHERE`, `WHILE`, `WHEN` o `IF … THEN`.
+5. Escribe cada requisito como una casilla con su ID. Ejemplo: ``- [ ] `R1` IF el JSON está dañado, THEN el comando SHALL mostrar el motivo en la salida de error``.
+6. Numera los IDs de forma correlativa, desde `R1`, con 9 como máximo. Al reanudar, conserva los IDs y las casillas marcadas.
+7. Si salen más de 9 requisitos, para antes de escribirlos. Propón dividir la spec y ofrece cómo dividirla, con una pregunta cerrada.
+8. Si falta un dato para escribir un requisito, pregunta como en la fase problema. Las respuestas abiertas van en «Abierto», dentro de Verificación.
+9. Escribe solo la sección `## Verificación`, la última de la spec. No cambies Problema, Solución ni las peticiones. En Spec-less, deja la lista en el chat.
 
 ## Al acabar la fase
 
