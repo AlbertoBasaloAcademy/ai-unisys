@@ -27,6 +27,8 @@ Cada término tiene **una** definición. "No usar" indica sinónimos que evitamo
 | **Estimación** | La duración que la aplicación predice para una tarea nueva, a partir de su categoría y del histórico. | previsión, inferencia, cálculo |
 | **Estimación corregida** | La estimación multiplicada por el factor de la dificultad. La calcula la skill. | ajuste |
 | **Mediana** | El valor central de las duraciones de una categoría, ordenadas de menor a mayor. | promedio |
+| **Paso del roadmap** | Una línea del roadmap. | |
+| **Petición** | El porqué de un cambio: para quién es, qué necesidad cubre y qué resultado da. | intent |
 
 ## Abierto
 

@@ -1,28 +1,29 @@
 # Daily
 
-> Cierre del 2026-12-10. Rama: `M02-analisis`.
+> Cierre del 2026-12-15. Rama: `M03-especificaciones`.
 
 ## Hecho
 
-- Documentación completa: [producto](producto.md), [tecnología](tecnologia.md), [proceso](proceso.md), [glosario](glosario.md), [modelo de datos](modelo-datos.md), [arquitectura](arquitectura.md) y [decisiones](decisiones.md).
-- Prototipo de la CLI en [Program.cs](../src/AiUnisys.Cli/Program.cs): lee el histórico en CSV, calcula la mediana por categoría y da la estimación de la categoría pedida. Valida la categoría y lista las válidas.
-- La CLI compila. Los errores de [errores.md](errores.md) ya están corregidos.
-- Skills nuevas o cambiadas: `estimar` (pasa la categoría a la CLI y el modelo la puede invocar), `cerrar` y `explicar`.
-- Sin guardar: la skill `cerrar` escribe ahora en `docs/daily.md`, no en `docs/progreso.md`.
+- Los cinco pasos del [roadmap](proceso.md#roadmap) tienen spec con Problema, Solución y Verificación, y sus escenarios en [features](features/). Hoy se han completado tres:
+  - [S0001](specs/S0001.comando-ingerir/S0001.comando-ingerir.spec.md), comando `ingerir`: la Verificación.
+  - [S0004](specs/S0004.comando-estimar/S0004.comando-estimar.spec.md), comando `estimar`: las tres fases, con la petición [P0004](peticiones/P0004.duracion-de-una-tarea-nueva.peticion.md).
+  - [S0005](specs/S0005.skill-estimar/S0005.skill-estimar.spec.md), skill `estimar`: las tres fases, con la petición [P0005](peticiones/P0005.estimar-desde-la-descripcion.peticion.md).
+- La skill [especificar](../.claude/skills/especificar/SKILL.md) tiene fases, casos y plantillas en archivos separados. La fase y el paso son opcionales.
+- Todo está subido al remoto. El código sigue siendo el prototipo: no hay nada implementado de las specs.
 
 ## Siguiente
 
-- Guardar el cambio de la skill `cerrar` y este cierre.
-- Seguir el roadmap de [proceso](proceso.md#roadmap): convertir el prototipo en los comandos `ingerir`, `categorias`, `metricas` y `estimar`.
-- Al terminar el módulo, combinar `M02-analisis` en `main` y añadir su línea al changelog.
-- Empezar el módulo `M03-Especificaciones` y seguir con el curso
+- Cerrar las preguntas de abajo que afectan a S0001 y S0003.
+- Combinar `M03-especificaciones` en `main` y añadir su línea al [changelog](proceso.md#changelog).
+- Implementar `ingerir` (S0001), porque los demás comandos leen su JSON. Desde entonces, la skill `estimar` actual no funciona hasta implementar S0005.
 
 ## Bloqueos
 
-Necesitamos un CSV de ejemplo con datos realistas.
+- Ninguno.
 
 ## Preguntas
 
-- El prototipo lee el CSV en cada ejecución, pero la [decisión](decisiones.md#almacén-del-histórico-json-no-base-de-datos) dice que la ingesta guarda el histórico en JSON. ¿Cuándo aplicamos esa decisión?
-- La skill `estimar` aún no clasifica la tarea ni corrige por dificultad, como pide la [decisión del reparto](decisiones.md#reparto-del-trabajo-entre-la-skill-y-la-cli).
-- Siguen abiertos los puntos de [proceso](proceso.md#abierto).
+- ¿Qué hace `ingerir` si falta la ruta del CSV ([abierto](specs/S0001.comando-ingerir/S0001.comando-ingerir.spec.md#abierto-2))?
+- ¿Qué categorías tiene el CSV ficticio ([abierto](glosario.md#abierto))?
+- ¿Añadimos «Media» al glosario, y la media y el decimal a las reglas de negocio ([abierto](specs/S0003.comando-metricas/S0003.comando-metricas.spec.md#abierto))?
+- El [changelog](proceso.md#changelog) no tiene la línea de M02, aunque la rama ya está en `main`.
