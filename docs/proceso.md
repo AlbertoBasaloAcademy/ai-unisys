@@ -14,7 +14,7 @@ Los alumnos representan a la empresa: ellos deciden cómo se trabaja.
 - **Control de versiones**: git.
 - **Ramas**: una rama por módulo del curso (por ejemplo, `M01-fundamentos`), no una por funcionalidad. La rama entra en `main` al terminar el módulo.
 - **Commits**: cada funcionalidad va en commits con Conventional Commits.
-- **Idioma**: trabajamos en español. El código y los comandos van en inglés.
+- **Idioma**: trabajamos en español, también en el código y en los comandos de la CLI. Los identificadores van sin tildes. Siguen en inglés los nombres de las capas (`Domain`, `Application`, `Cli`) y las columnas del [CSV](tecnologia.md#formato-del-histórico).
 
 ## Compilar y ejecutar
 

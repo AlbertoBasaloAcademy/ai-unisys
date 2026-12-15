@@ -42,7 +42,7 @@ flowchart LR
 
 ## Componentes de la CLI
 
-> Decidido el 2026-12-15: las capas son carpetas de un solo proyecto, con este reparto de componentes. El almacén JSON va en la capa Cli. Todavía no está implementado.
+> Decidido el 2026-12-15: las capas son carpetas de un solo proyecto, con este reparto de componentes. El almacén JSON va en la capa Cli. Implementado: solo `Metricas`, en Domain. Lo demás está pendiente, y `Program.cs` sigue siendo el prototipo.
 
 ```mermaid
 flowchart LR
@@ -76,7 +76,7 @@ flowchart LR
 - **Lector del CSV**. Separa el CSV en filas de campos de texto, con su número de línea. No valida las reglas de negocio.
 - **Almacén JSON**. Es el único componente que lee y guarda el JSON. Implementa la interfaz que define Application.
 - **Casos de uso**. Ordenan los pasos de cada comando, cuentan los resultados y piden cargar o guardar el histórico. No saben que es un JSON.
-- **Reglas y cálculos**. Validan las tareas, deciden si un id repetido entra en el histórico y calculan la mediana y la estimación.
+- **Reglas y cálculos**. Validan las tareas, deciden si un id repetido entra en el histórico y calculan las métricas y la estimación. La clase [Metricas](../src/AiUnisys.Cli/Domain/Metricas.cs) ya tiene los cálculos sobre las duraciones, sin redondear. Faltan las tareas, la regla del id y el redondeo de la estimación, que sigue en el prototipo.
 
 ### Dependencia permitida
 
@@ -90,7 +90,7 @@ flowchart LR
 - **Se admite**: `using AiUnisys.Domain` en un archivo de Application.
 - **Se rechaza**: `using AiUnisys.Cli` o `using AiUnisys.Application` en un archivo de Domain, y `using AiUnisys.Cli` en uno de Application.
 - Domain y Application no usan `Console` ni `File`.
-- Cli usa los tipos de Domain, por ejemplo en el almacén JSON. Las reglas las pide a través de Application. Excepción temporal: el prototipo llama a la mediana de Domain directamente, hasta que S0001 lo sustituya.
+- Cli usa los tipos de Domain, por ejemplo en el almacén JSON. Las reglas las pide a través de Application. Excepción temporal: el prototipo llama a `Metricas.Mediana` directamente, hasta que S0001 lo sustituya.
 
 ### Coste y aplazado
 

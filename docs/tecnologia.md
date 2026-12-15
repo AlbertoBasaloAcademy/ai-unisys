@@ -23,7 +23,7 @@ Un repo con el código, los documentos y las instrucciones del agente en `AGENTS
 ## Comandos de la CLI
 
 - `ingerir <csv>`, `metricas`, `estimar --categoria <c>` y `categorias` (lista las categorías del histórico para la skill).
-- Los comandos van en español y sin tildes, como excepción a la regla de idioma de [proceso](proceso.md).
+- Los comandos van en español y sin tildes, según la regla de idioma de [proceso](proceso.md).
 - La salida es solo texto legible; la skill la interpreta.
 
 ## Almacén del histórico
@@ -42,6 +42,12 @@ Un repo con el código, los documentos y las instrucciones del agente en `AGENTS
 ## Pruebas
 
 - Por ahora sin pruebas.
+
+## Estilo de código
+
+- **Condiciones simples**: la condición de un `if` o de otra estructura condicional usa un solo comparador. Si hace falta más, se calcula antes en una variable con nombre. Ejemplo: `var estaEnRango = percentil is >= 0 and <= PercentilMaximo;` y después `if (!estaEnRango)`.
+- **Sin números mágicos**: un número con significado va en una constante con nombre.
+- Idioma de los identificadores: [proceso](proceso.md#decidido-en-la-reunión-de-arranque).
 
 ## Lint
 
