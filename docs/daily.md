@@ -1,23 +1,21 @@
 # Daily
 
-> Cierre del 2026-12-14. Rama: `M03-especificaciones`.
+> Cierre del 2026-12-15. Rama: `M03-especificaciones`.
 
 ## Hecho
 
-- `M02-analisis` está combinada en `main`.
-- Hay una skill nueva, `especificar`, con tres fases: `problema`, `solucion` y `verificacion`. También tiene tres caminos: Spec-less, Spec-first y Spec-anchored. La [verificación](../.claude/skills/especificar/fases/verificacion.md) usa EARS oficial, con 9 requisitos como tope.
-- Specs de los pasos 1 a 3 del [roadmap](proceso.md#roadmap):
-  - [S0001](specs/S0001.comando-ingerir/S0001.comando-ingerir.spec.md) tiene Problema y Solución.
-  - [S0002](specs/S0002.comando-categorias/S0002.comando-categorias.spec.md) y [S0003](specs/S0003.comando-metricas/S0003.comando-metricas.spec.md) también tienen Verificación.
-- Hay tres [peticiones](peticiones/) de `metricas`. «Petición» sustituye a «intent» en el [glosario](glosario.md).
-- Sin guardar: la explicación del módulo, [M03-especificaciones.html](explicaciones/M03-especificaciones.html).
+- Los cinco pasos del [roadmap](proceso.md#roadmap) tienen spec con Problema, Solución y Verificación, y sus escenarios en [features](features/). Hoy se han completado tres:
+  - [S0001](specs/S0001.comando-ingerir/S0001.comando-ingerir.spec.md), comando `ingerir`: la Verificación.
+  - [S0004](specs/S0004.comando-estimar/S0004.comando-estimar.spec.md), comando `estimar`: las tres fases, con la petición [P0004](peticiones/P0004.duracion-de-una-tarea-nueva.peticion.md).
+  - [S0005](specs/S0005.skill-estimar/S0005.skill-estimar.spec.md), skill `estimar`: las tres fases, con la petición [P0005](peticiones/P0005.estimar-desde-la-descripcion.peticion.md).
+- La skill [especificar](../.claude/skills/especificar/SKILL.md) tiene fases, casos y plantillas en archivos separados. La fase y el paso son opcionales.
+- Todo está subido al remoto. El código sigue siendo el prototipo: no hay nada implementado de las specs.
 
 ## Siguiente
 
-- Revisar y guardar la explicación de M03.
-- Crear plantillas para la skill `especificar`: la spec y la petición.
-- Escribir los escenarios en Gherkin, en archivos `.feature`, para los requisitos de S0002 y S0003.
-- Escribir la Verificación de S0001.
+- Cerrar las preguntas de abajo que afectan a S0001 y S0003.
+- Combinar `M03-especificaciones` en `main` y añadir su línea al [changelog](proceso.md#changelog).
+- Implementar `ingerir` (S0001), porque los demás comandos leen su JSON. Desde entonces, la skill `estimar` actual no funciona hasta implementar S0005.
 
 ## Bloqueos
 
@@ -25,6 +23,7 @@
 
 ## Preguntas
 
-- «Media» no está en el glosario ni en las reglas de negocio, y S0003 la usa ([abierto](specs/S0003.comando-metricas/S0003.comando-metricas.spec.md#abierto)).
+- ¿Qué hace `ingerir` si falta la ruta del CSV ([abierto](specs/S0001.comando-ingerir/S0001.comando-ingerir.spec.md#abierto-2))?
+- ¿Qué categorías tiene el CSV ficticio ([abierto](glosario.md#abierto))?
+- ¿Añadimos «Media» al glosario, y la media y el decimal a las reglas de negocio ([abierto](specs/S0003.comando-metricas/S0003.comando-metricas.spec.md#abierto))?
 - El [changelog](proceso.md#changelog) no tiene la línea de M02, aunque la rama ya está en `main`.
-- ¿Dónde van los `.feature`: junto a cada spec o en una carpeta común?
