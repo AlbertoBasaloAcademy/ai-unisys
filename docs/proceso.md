@@ -37,6 +37,10 @@ dotnet run --project src/AiUnisys.Cli -- --help
 
 > Una línea por módulo, al entrar su rama en `main`.
 
+- **M01-fundamentos** (2026-12-10): decisiones de la reunión de arranque, reglas del agente, skills `guardar` y `combinar`, y proyecto de consola de la CLI.
+- **M02-analisis** (2026-12-10): documentos de producto, tecnología, proceso y glosario, y prototipo que estima con la mediana por categoría.
+- **M03-especificaciones** (2026-12-15): skill `especificar`, y specs con escenarios de los cinco pasos del roadmap.
+
 ## Abierto
 
 - [ ] Crear el `.editorconfig` del proyecto.
