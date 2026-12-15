@@ -3,6 +3,10 @@ namespace AiUnisys.Domain;
 public static class Metricas
 {
     private const int DivisorMitad = 2;
+    private const double PrimerCuartil = 25;
+    private const double SegundoCuartil = 50;
+    private const double TercerCuartil = 75;
+    private const double PercentilMaximo = 100;
 
     public static double Mediana(IEnumerable<int> duraciones)
     {
@@ -15,5 +19,31 @@ public static class Metricas
 
         var centralInferior = centralSuperior - 1;
         return (ordenadas[centralInferior] + ordenadas[centralSuperior]) / (double)DivisorMitad;
+    }
+
+    public static double Media(IEnumerable<int> duraciones) => duraciones.Average();
+
+    /// <summary>Percentil de 0 a 100, con interpolación lineal entre las dos duraciones más cercanas.</summary>
+    public static double Percentil(IEnumerable<int> duraciones, double percentil)
+    {
+        var estaEnRango = percentil is >= 0 and <= PercentilMaximo;
+        if (!estaEnRango)
+        {
+            throw new ArgumentOutOfRangeException(nameof(percentil), percentil, "El percentil debe estar entre 0 y 100.");
+        }
+
+        var ordenadas = duraciones.Order().ToList();
+        var ultima = ordenadas.Count - 1;
+        var posicion = percentil * ultima / PercentilMaximo;
+        var inferior = (int)Math.Floor(posicion);
+        var superior = (int)Math.Ceiling(posicion);
+        var fraccion = posicion - inferior;
+        return ordenadas[inferior] + (fraccion * (ordenadas[superior] - ordenadas[inferior]));
+    }
+
+    public static (double Primero, double Segundo, double Tercero) Cuartiles(IEnumerable<int> duraciones)
+    {
+        var lista = duraciones.ToList();
+        return (Percentil(lista, PrimerCuartil), Percentil(lista, SegundoCuartil), Percentil(lista, TercerCuartil));
     }
 }
