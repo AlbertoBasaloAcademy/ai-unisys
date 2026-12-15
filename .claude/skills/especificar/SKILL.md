@@ -2,25 +2,48 @@
 name: especificar
 description: Especifica un paso del roadmap por fases (problema, solución y verificación), con preguntas cerradas, y escribe el acuerdo según el camino elegido (Spec-less, Spec-first o Spec-anchored).
 disable-model-invocation: true
-argument-hint: '<fase> <paso>'
+argument-hint: '[fase] [paso]'
 ---
 
 # Especificar
 
-Uso: `/especificar <fase> <paso>`. Fases disponibles: `problema`, `solucion` y `verificacion`.
+Uso: `/especificar [fase] [paso]`. Los dos argumentos son opcionales.
+
+- **Fase**: `problema`, `solucion` o `verificacion`, en ese orden. Sin fase, haz todas las [pendientes](#fases-pendientes).
+- **Paso**: el número o el nombre de un paso del roadmap, o el ID de su spec. Sin paso, [pregunta la petición](#sin-paso).
 
 ## Antes de empezar
 
-1. Lee `$ARGUMENTS`. Si falta la fase o no es una fase disponible, para y avisa.
+1. Lee los argumentos: `$ARGUMENTS`. Si la primera palabra es una fase, el resto es el paso. Si no lo es, no hay fase y todo el texto es el paso. Si parece una fase mal escrita, pregunta cuál es.
 2. Lee el roadmap de `docs/proceso.md`, los documentos de `docs/`, el glosario y el código pertinente.
-3. Busca el paso en el roadmap. Si no está, para y avisa.
+3. Busca el paso en el roadmap. Si no hay paso, si el roadmap está vacío o si el paso no está, sigue [Sin paso](#sin-paso).
 4. Busca el camino en el paso del roadmap.
    Si no tiene camino, pregunta cuál usar antes de seguir. Ofrece las tres opciones con sus ventajas y costes:
    - **Spec-less**: el acuerdo queda en el chat. No crea archivos.
    - **Spec-first**: el porqué y el alcance van juntos en la sección Problema de la spec.
    - **Spec-anchored**: el porqué va en una petición; el alcance, en la sección Problema de la spec. Una petición puede afectar a varias specs y una spec puede servir a varias peticiones. Una petición escrita no cambia.
    Anota el camino elegido en el paso del roadmap.
-5. Si falta una decisión previa que la fase necesita, para y avisa. Di cuál falta.
+5. Si no hay fase, calcula las [fases pendientes](#fases-pendientes) y di cuáles vas a hacer.
+6. Si falta una decisión previa que la fase necesita, para y avisa. Di cuál falta.
+
+### Sin paso
+
+1. Si el roadmap tiene pasos con fases pendientes, ofrécelos en una pregunta cerrada, junto a la opción «Una petición nueva». Si el desarrollador elige un paso, sigue con él.
+2. Si elige una petición nueva, o no hay pasos que ofrecer, pregunta la petición: para quién es, qué necesidad cubre y qué resultado da. Esta pregunta puede ser abierta. Si los argumentos ya traen un texto, úsalo como punto de partida y pregunta solo lo que falta.
+3. Si la petición encaja en un paso que ya existe, propón ese paso antes de crear otro.
+4. Propón el nombre del paso nuevo y, con el acuerdo, añádelo al final del roadmap. Después elige su camino, como en [Antes de empezar](#antes-de-empezar).
+5. Usa la petición como entrada de la fase `problema`. No repitas lo que ya está respondido. El archivo de la petición solo se crea en Spec-anchored.
+
+### Fases pendientes
+
+1. Una fase está pendiente si falta su resultado:
+   - `problema`: la spec no existe o no tiene la sección Problema.
+   - `solucion`: la spec no tiene la sección Solución.
+   - `verificacion`: la spec no tiene la sección Verificación, o falta su `.feature` o algún requisito no tiene escenario.
+   - En Spec-less, el acuerdo de la fase no está en el chat.
+2. Una sección vacía cuenta como pendiente. Las preguntas de «Abierto» no hacen pendiente una fase.
+3. Haz las fases pendientes en orden: `problema`, `solucion` y `verificacion`. Cada una sigue todas sus reglas, también sus preguntas.
+4. Si no hay ninguna pendiente, avisa y para. No rehagas una fase terminada: para eso hay que pedirla por su nombre.
 
 ## Archivos
 
@@ -117,7 +140,8 @@ Feature: <nombre de la spec>
 ## Al acabar la fase
 
 1. Muestra el diff y los archivos nuevos.
-2. Para. No empieces la fase siguiente.
+2. Si la llamada trae una fase, para. No empieces la fase siguiente.
+3. Si la llamada no trae fase, resume el acuerdo en una o dos frases y sigue con la siguiente fase pendiente. Para antes si queda abierta una decisión que esa fase necesita, y di cuál es.
 
 ## Reglas
 
