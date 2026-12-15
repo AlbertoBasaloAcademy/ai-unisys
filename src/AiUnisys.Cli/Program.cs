@@ -1,3 +1,5 @@
+using AiUnisys.Domain;
+
 // Ingesta: lee tarea, categoria y duracion del CSV.
 var lineas = File.ReadAllLines(args[0]);
 var cabecera = lineas[0].Split(',');
@@ -13,7 +15,7 @@ var tareas = lineas
 // Métricas: mediana de la duración por categoría.
 var medianas = tareas
     .GroupBy(t => t.Categoria)
-    .ToDictionary(g => g.Key, g => Mediana(g.Select(t => t.Duracion)));
+    .ToDictionary(g => g.Key, g => Metricas.Mediana(g.Select(t => t.Duracion)));
 foreach (var (categoria, mediana) in medianas)
 {
     Console.WriteLine($"{categoria}: {mediana}");
@@ -34,10 +36,3 @@ if (!medianas.TryGetValue(categoriaPedida, out var medianaPedida))
 var estimacion = (int)Math.Round(medianaPedida, MidpointRounding.AwayFromZero);
 Console.WriteLine($"Estimación ({categoriaPedida}): {estimacion}");
 return 0;
-
-static double Mediana(IEnumerable<int> duraciones)
-{
-    var ordenadas = duraciones.Order().ToList();
-    var mitad = ordenadas.Count / 2;
-    return ordenadas.Count % 2 == 1 ? ordenadas[mitad] : (ordenadas[mitad - 1] + ordenadas[mitad]) / 2.0;
-}
