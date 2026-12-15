@@ -1,0 +1,21 @@
+id,description,category,duration
+T001,Recoger los requisitos del alta de clientes,analista,6
+T002,Crear el endpoint de login,programador,6
+T003,Diseñar y crear el informe de ventas,analista-programador,12
+T004,Probar el carrito,testing,3
+T005,Crear la orquestación de pedidos,biztalk,14
+T006,Documentar las reglas del cálculo de IVA,analista,4
+T007,Corregir el cálculo de IVA,programador,3
+T008,Definir y crear la búsqueda de facturas,analista-programador,9
+T009,"Probar la integración de envíos, con errores",testing,7
+T010,Crear el mapa de facturas a XML,biztalk,8
+T011,Analizar el cierre mensual,analista,8
+T012,Crear el servicio de notificaciones,programador,9
+T013,Definir y crear la exportación a PDF,analista-programador,10
+T014,Probar el rendimiento del login,testing,5
+T015,Configurar el puerto de recepción de pedidos,biztalk,5
+T016,Definir los casos de uso del panel de control,analista,5
+T017,Crear la tabla paginada de productos,programador,6
+T018,Analizar y migrar la tabla de pedidos,analista-programador,15
+T019,Probar el flujo de pago,testing,6
+T020,Corregir el esquema del mensaje de envíos,biztalk,6
