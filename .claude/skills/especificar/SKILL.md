@@ -26,8 +26,9 @@ Uso: `/especificar <fase> <paso>`. Fases disponibles: `problema`, `solucion` y `
 
 - Spec: `docs/specs/S000N.<slug>/S000N.<slug>.spec.md`.
 - Petición (solo Spec-anchored): `docs/peticiones/P000N.<slug>.peticion.md`.
-- `N` es el siguiente número libre. `<slug>` es el nombre corto del paso, en minúsculas y con guiones.
-- Si ya existe una spec para el paso, reanuda: actualiza ese archivo y reutiliza su ID. Conserva las decisiones y las ediciones manuales.
+- Escenarios (Spec-first y Spec-anchored): `docs/features/F000N-<slug>.feature`. Hay un archivo por spec, con el mismo `<slug>` que la spec.
+- `N` es el siguiente número libre de cada tipo de archivo. El número de `F` puede ser distinto del número de `S`. `<slug>` es el nombre corto del paso, en minúsculas y con guiones.
+- Si ya existe una spec para el paso, reanuda: actualiza ese archivo y reutiliza su ID. Haz lo mismo con su `.feature`. Conserva las decisiones y las ediciones manuales.
 
 ## Peticiones y specs (Spec-anchored)
 
@@ -82,7 +83,36 @@ La relación es n:m. Una petición puede afectar a varias specs. Una spec puede 
 6. Numera los IDs de forma correlativa, desde `R1`, con 9 como máximo. Al reanudar, conserva los IDs y las casillas marcadas.
 7. Si salen más de 9 requisitos, para antes de escribirlos. Propón dividir la spec y ofrece cómo dividirla, con una pregunta cerrada.
 8. Si falta un dato para escribir un requisito, pregunta como en la fase problema. Las respuestas abiertas van en «Abierto», dentro de Verificación.
-9. Escribe solo la sección `## Verificación`, la última de la spec. No cambies Problema, Solución ni las peticiones. En Spec-less, deja la lista en el chat.
+9. Escribe los escenarios que prueban los requisitos, según [Escenarios](#escenarios). En Spec-first y Spec-anchored van en el archivo `.feature`. En Spec-less, en el chat.
+10. En la spec, escribe solo la sección `## Verificación`, la última. No cambies Problema, Solución ni las peticiones. En Spec-less, deja la lista en el chat.
+11. Enlaza el `.feature` al principio de `## Verificación`, antes de los requisitos: `Escenarios: [F000N-<slug>](../../features/F000N-<slug>.feature).`
+
+### Escenarios
+
+Forma del archivo `.feature`:
+
+```gherkin
+# Spec: ../specs/S000N.<slug>/S000N.<slug>.spec.md
+
+@F000N @S000N
+Feature: <nombre de la spec>
+
+  @S000N-R1
+  Scenario: <comportamiento que se prueba>
+    Given <estado previo, con datos concretos>
+    When <acción>
+    Then <resultado esperado, con valores concretos>
+```
+
+1. Cada requisito tiene al menos un escenario. Añade otro solo si prueba un caso distinto, por ejemplo cada causa de un `IF` con «o».
+2. Cada escenario lleva la etiqueta de cada requisito que prueba: `@S000N-R1` es el requisito `R1` de la spec `S000N`. No escribas escenarios sin requisito.
+3. Las palabras clave (`Feature`, `Scenario`, `Given`, `When`, `Then`, `And`) van en inglés. El resto del texto va en español.
+4. Usa datos de ejemplo pequeños y ficticios. Calcula los valores esperados con las reglas de la Solución. Un `Then` solo comprueba lo que se observa desde fuera: la salida, el código de salida o los archivos.
+5. Usa `Scenario Outline` con `Examples` si solo cambian los datos.
+6. Si un requisito no tiene un resultado esperado claro, aplica el punto 8 de la fase. No inventes el valor.
+7. Al reanudar, conserva las ediciones manuales. Cambia solo los escenarios de los requisitos que cambian.
+8. Antes de acabar, comprueba que cada requisito tiene su etiqueta en el `.feature`, que cada etiqueta existe en la spec y que los enlaces funcionan.
+9. No escribas el código de las pruebas.
 
 ## Al acabar la fase
 
@@ -91,6 +121,6 @@ La relación es n:m. Una petición puede afectar a varias specs. Una spec puede 
 
 ## Reglas
 
-- Usa solo los términos del glosario, también en los requisitos. Por ejemplo, «desarrollador», no «usuario».
-- No inventes requisitos ni copies datos de ejemplo. Enlaza los documentos en vez de copiarlos.
+- Usa solo los términos del glosario, también en los requisitos y los escenarios. Por ejemplo, «desarrollador», no «usuario».
+- No inventes requisitos. Los datos de ejemplo van solo en los escenarios. Enlaza los documentos en vez de copiarlos.
 - No hagas commit.
