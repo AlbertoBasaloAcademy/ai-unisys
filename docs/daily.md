@@ -5,7 +5,7 @@
 ## Hecho
 
 - `M02-analisis` está combinada en `main`.
-- Hay una skill nueva, `especificar`, con tres fases: `problema`, `solucion` y `verificacion`. También tiene tres caminos: Spec-less, Spec-first y Spec-anchored. La [verificación](../.claude/skills/especificar/SKILL.md#fase-verificacion) usa EARS oficial, con 9 requisitos como tope.
+- Hay una skill nueva, `especificar`, con tres fases: `problema`, `solucion` y `verificacion`. También tiene tres caminos: Spec-less, Spec-first y Spec-anchored. La [verificación](../.claude/skills/especificar/fases/verificacion.md) usa EARS oficial, con 9 requisitos como tope.
 - Specs de los pasos 1 a 3 del [roadmap](proceso.md#roadmap):
   - [S0001](specs/S0001.comando-ingerir/S0001.comando-ingerir.spec.md) tiene Problema y Solución.
   - [S0002](specs/S0002.comando-categorias/S0002.comando-categorias.spec.md) y [S0003](specs/S0003.comando-metricas/S0003.comando-metricas.spec.md) también tienen Verificación.
