@@ -36,6 +36,7 @@ Un repo con el código, los documentos y las instrucciones del agente en `AGENTS
 - **Contenedores**: la skill, la CLI y el almacén JSON del histórico. Sistemas externos: el modelo (Claude) y el gestor de tareas.
 - .NET 10 con System.CommandLine.
 - Capas Domain / Application / Cli, con el prefijo `AiUnisys`.
+- Las capas son carpetas del proyecto `src/AiUnisys.Cli`: `Domain/`, `Application/` y `Cli/`. Cada una tiene su espacio de nombres: `AiUnisys.Domain`, `AiUnisys.Application` y `AiUnisys.Cli`. Dependencias permitidas: [componentes](arquitectura.md#componentes-de-la-cli).
 - Carpetas: `src/`, `data/`, `docs/` y `.claude/skills/`. Cómo compilar y ejecutar: [proceso](proceso.md#compilar-y-ejecutar).
 
 ## Pruebas
