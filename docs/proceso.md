@@ -30,7 +30,7 @@ dotnet run --project src/AiUnisys.Cli -- --help
 1. Comando `ingerir`. Camino: Spec-first ([S0001](specs/S0001.comando-ingerir/S0001.comando-ingerir.spec.md)).
 2. Comando `categorias`. Camino: Spec-first, anclada a [P0003](peticiones/P0003.precision-de-las-metricas.peticion.md) ([S0002](specs/S0002.comando-categorias/S0002.comando-categorias.spec.md)).
 3. Comando `metricas`. Camino: Spec-anchored ([P0001](peticiones/P0001.comando-metricas.peticion.md), [P0002](peticiones/P0002.dispersion-por-categoria.peticion.md), [P0003](peticiones/P0003.precision-de-las-metricas.peticion.md), [S0003](specs/S0003.comando-metricas/S0003.comando-metricas.spec.md)).
-4. Comando `estimar`.
+4. Comando `estimar`. Camino: Spec-anchored ([P0004](peticiones/P0004.duracion-de-una-tarea-nueva.peticion.md), [S0004](specs/S0004.comando-estimar/S0004.comando-estimar.spec.md)).
 5. Skill que clasifica la tarea y llama a la CLI.
 
 ## Changelog
