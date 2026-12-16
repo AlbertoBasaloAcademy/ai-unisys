@@ -1,0 +1,77 @@
+using AiUnisys.Domain;
+
+namespace AiUnisys.Tests.Domain;
+
+public class HistoricoTests
+{
+    private static readonly Tarea Login = new("T1", "Endpoint de login", "backend", 6);
+    private static readonly Tarea Alta = new("T2", "Pantalla de alta", "frontend", 5);
+
+    [Fact]
+    [Trait("Requisito", "S0001-R1")]
+    public void Anadir_IdNuevo_PoneLaTareaAlFinal()
+    {
+        var historico = new Historico([Alta]);
+
+        var resultado = historico.Anadir(Login);
+
+        Assert.Equal(ResultadoDeAnadir.Nueva, resultado);
+        Assert.Equal([Alta, Login], historico.Tareas);
+    }
+
+    [Fact]
+    [Trait("Requisito", "S0001-R2")]
+    public void Anadir_IdDelHistorico_ConservaLaTareaAnterior()
+    {
+        var historico = new Historico([Login]);
+
+        var resultado = historico.Anadir(Login with { Descripcion = "Otra", Duracion = 9 });
+
+        Assert.Equal(ResultadoDeAnadir.YaExistia, resultado);
+        Assert.Equal([Login], historico.Tareas);
+    }
+
+    [Fact]
+    [Trait("Requisito", "S0001-R2")]
+    public void Anadir_IdConOtrasMayusculas_EsUnaTareaNueva()
+    {
+        var historico = new Historico([Login]);
+        var otra = Alta with { Id = "t1" };
+
+        var resultado = historico.Anadir(otra);
+
+        Assert.Equal(ResultadoDeAnadir.Nueva, resultado);
+        Assert.Equal([Login, otra], historico.Tareas);
+    }
+
+    [Fact]
+    [Trait("Requisito", "S0001-R7")]
+    public void Anadir_IdNuevoDosVeces_ConservaSoloLaPrimera()
+    {
+        var historico = new Historico([]);
+        historico.Anadir(Login);
+
+        var resultado = historico.Anadir(Login with { Duracion = 4 });
+
+        Assert.Equal(ResultadoDeAnadir.Repetida, resultado);
+        Assert.Equal([Login], historico.Tareas);
+    }
+
+    [Fact]
+    public void SonValidas_TareasCorrectas_DaVerdadero()
+    {
+        Assert.True(Historico.SonValidas([Login, Alta]));
+    }
+
+    [Fact]
+    public void SonValidas_UnaTareaNoValida_DaFalso()
+    {
+        Assert.False(Historico.SonValidas([Login, Alta with { Duracion = 0 }]));
+    }
+
+    [Fact]
+    public void SonValidas_IdRepetido_DaFalso()
+    {
+        Assert.False(Historico.SonValidas([Login, Alta with { Id = Login.Id }]));
+    }
+}
