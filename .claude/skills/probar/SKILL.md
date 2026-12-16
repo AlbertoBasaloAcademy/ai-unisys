@@ -84,6 +84,7 @@ Lee el mensaje, la prueba, el código y la regla. Decide la causa antes de edita
 | Regla dudosa | Falta la regla, es ambigua o dos se contradicen | No edites. Haz una pregunta cerrada |
 | Entorno | Falla la restauración, el SDK o un archivo bloqueado | Resuélvelo sin tocar código ni pruebas, o informa |
 
+- Dentro del ciclo de `desarrollar`, no corrijas los defectos del código. Devuelve de cada uno la prueba, el valor esperado, el obtenido y la regla, y omite el paso 6. Los errores de la prueba sí los corriges.
 - Nunca hagas pasar una prueba borrándola, con `Skip`, cambiando el valor esperado por el obtenido, o ampliando la tolerancia.
 - No cambies firmas públicas ni el comportamiento de otra capa sin preguntar.
 - Tras cada corrección, repite la prueba y luego todas. Si el mismo fallo sigue tras tres intentos, para e informa de lo que has probado.

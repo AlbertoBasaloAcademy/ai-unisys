@@ -36,7 +36,7 @@ Uso: `/implementar <ID de spec> [encargo]`. Argumentos: `$ARGUMENTS`. El ID es, 
 
 - Haz solo lo que piden la spec y el encargo.
 - Respeta las dependencias entre capas. No añadas paquetes que no estén en `docs/tecnologia.md` sin preguntar.
-- Si hay un proyecto de pruebas, añade pruebas de los escenarios del encargo. Si no lo hay, no lo crees.
+- Si hay un proyecto de pruebas, añade pruebas de los escenarios del encargo. Si no lo hay, no lo crees. Dentro del ciclo de `desarrollar`, no escribas pruebas: lo hace `probar`.
 - No copies convenciones en `AGENTS.md`. Si falta una en los documentos, dilo en el informe.
 
 ## 5. Comprueba
