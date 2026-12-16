@@ -10,7 +10,7 @@ public static class Metricas
 
     public static double Mediana(IEnumerable<int> duraciones)
     {
-        var ordenadas = duraciones.Order().ToList();
+        var ordenadas = Ordenar(duraciones);
         var centralSuperior = ordenadas.Count / DivisorMitad;
         if (int.IsOddInteger(ordenadas.Count))
         {
@@ -21,7 +21,7 @@ public static class Metricas
         return ((double)ordenadas[centralInferior] + ordenadas[centralSuperior]) / DivisorMitad;
     }
 
-    public static double Media(IEnumerable<int> duraciones) => duraciones.Average();
+    public static double Media(IEnumerable<int> duraciones) => Ordenar(duraciones).Average();
 
     /// <summary>Percentil de 0 a 100, con interpolación lineal entre las dos duraciones más cercanas.</summary>
     public static double Percentil(IEnumerable<int> duraciones, double percentil)
@@ -32,7 +32,7 @@ public static class Metricas
             throw new ArgumentOutOfRangeException(nameof(percentil), percentil, "El percentil debe estar entre 0 y 100.");
         }
 
-        var ordenadas = duraciones.Order().ToList();
+        var ordenadas = Ordenar(duraciones);
         var (inferior, superior, fraccion) = CalcularPosicion(ordenadas.Count, percentil);
         return ordenadas[inferior] + (fraccion * (ordenadas[superior] - ordenadas[inferior]));
     }
@@ -41,6 +41,18 @@ public static class Metricas
     {
         var lista = duraciones.ToList();
         return (Percentil(lista, PrimerCuartil), Percentil(lista, SegundoCuartil), Percentil(lista, TercerCuartil));
+    }
+
+    /// <summary>Duraciones de menor a mayor. Sin duraciones no hay métrica: lanza una excepción.</summary>
+    private static List<int> Ordenar(IEnumerable<int> duraciones)
+    {
+        var ordenadas = duraciones.Order().ToList();
+        if (ordenadas.Count == 0)
+        {
+            throw new ArgumentException("No hay duraciones.", nameof(duraciones));
+        }
+
+        return ordenadas;
     }
 
     /// <summary>Índices vecinos a la posición del percentil y distancia de esa posición al inferior.</summary>

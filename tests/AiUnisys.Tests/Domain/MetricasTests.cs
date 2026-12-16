@@ -77,4 +77,24 @@ public class MetricasTests
         Assert.Equal(6.5, segundo, Decimales);
         Assert.Equal(7.5, tercero, Decimales);
     }
+
+    [Fact]
+    public void Mediana_SinDuraciones_LanzaErrorClaro() => ComprobarSinDuraciones(() => Metricas.Mediana([]));
+
+    [Fact]
+    public void Media_SinDuraciones_LanzaErrorClaro() => ComprobarSinDuraciones(() => Metricas.Media([]));
+
+    [Fact]
+    public void Percentil_SinDuraciones_LanzaErrorClaro() => ComprobarSinDuraciones(() => Metricas.Percentil([], 50));
+
+    [Fact]
+    public void Cuartiles_SinDuraciones_LanzaErrorClaro() => ComprobarSinDuraciones(() => Metricas.Cuartiles([]));
+
+    private static void ComprobarSinDuraciones(Action calcular)
+    {
+        var error = Assert.Throws<ArgumentException>(calcular);
+
+        Assert.Equal("duraciones", error.ParamName);
+        Assert.StartsWith("No hay duraciones.", error.Message);
+    }
 }
