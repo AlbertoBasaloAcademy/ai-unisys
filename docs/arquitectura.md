@@ -42,7 +42,7 @@ flowchart LR
 
 ## Componentes de la CLI
 
-> Decidido el 2026-12-15: las capas son carpetas de un solo proyecto, con este reparto de componentes. El almacén JSON va en la capa Cli. S0001 ya conecta ComandoIngerir, IngerirHistorico y AlmacenJson. Program.cs registra solo el comando `ingerir`.
+> Decidido el 2026-12-15: las capas son carpetas de un solo proyecto, con este reparto de componentes. El almacén JSON va en la capa Cli. S0001 conecta ComandoIngerir, IngerirHistorico y AlmacenJson. S0003 conecta ComandoMetricas, CalcularMetricas y AlmacenJson. Program.cs registra los comandos `ingerir` y `metricas`.
 
 ```mermaid
 flowchart LR
@@ -76,7 +76,7 @@ flowchart LR
 - **Lector del CSV**. Separa el CSV en filas de campos de texto, con su número de línea. No valida las reglas de negocio.
 - **Almacén JSON**. Es el único componente que lee y guarda el JSON. Implementa la interfaz que define Application.
 - **Casos de uso**. Ordenan los pasos de cada comando, cuentan los resultados y piden cargar o guardar el histórico. No saben que es un JSON.
-- **Reglas y cálculos**. Validan las tareas, deciden si un id repetido entra en el histórico y calculan las métricas y la estimación. La clase [Metricas](../src/AiUnisys.Cli/Domain/Metricas.cs) ya tiene los cálculos sobre las duraciones, sin redondear. `Tarea` e `Historico` ya forman parte de Domain. Queda pendiente el redondeo de la estimación.
+- **Reglas y cálculos**. Validan las tareas, deciden si un id repetido entra en el histórico y calculan las métricas y la estimación. La clase [Metricas](../src/AiUnisys.Cli/Domain/Metricas.cs) tiene los cálculos sobre las duraciones y el redondeo de las métricas a un decimal. `Tarea` e `Historico` ya forman parte de Domain. Queda pendiente el redondeo de la estimación.
 
 ### Dependencia permitida
 
