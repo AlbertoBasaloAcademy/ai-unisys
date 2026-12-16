@@ -33,11 +33,7 @@ public static class Metricas
         }
 
         var ordenadas = duraciones.Order().ToList();
-        var ultima = ordenadas.Count - 1;
-        var posicion = percentil * ultima / PercentilMaximo;
-        var inferior = (int)Math.Floor(posicion);
-        var superior = (int)Math.Ceiling(posicion);
-        var fraccion = posicion - inferior;
+        var (inferior, superior, fraccion) = CalcularPosicion(ordenadas.Count, percentil);
         return ordenadas[inferior] + (fraccion * (ordenadas[superior] - ordenadas[inferior]));
     }
 
@@ -45,5 +41,15 @@ public static class Metricas
     {
         var lista = duraciones.ToList();
         return (Percentil(lista, PrimerCuartil), Percentil(lista, SegundoCuartil), Percentil(lista, TercerCuartil));
+    }
+
+    /// <summary>Índices vecinos a la posición del percentil y distancia de esa posición al inferior.</summary>
+    private static (int Inferior, int Superior, double Fraccion) CalcularPosicion(int cantidad, double percentil)
+    {
+        var ultima = cantidad - 1;
+        var posicion = percentil * ultima / PercentilMaximo;
+        var inferior = (int)Math.Floor(posicion);
+        var superior = (int)Math.Ceiling(posicion);
+        return (inferior, superior, posicion - inferior);
     }
 }
