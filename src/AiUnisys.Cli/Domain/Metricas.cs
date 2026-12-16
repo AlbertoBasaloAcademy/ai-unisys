@@ -18,7 +18,7 @@ public static class Metricas
         }
 
         var centralInferior = centralSuperior - 1;
-        return (ordenadas[centralInferior] + ordenadas[centralSuperior]) / (double)DivisorMitad;
+        return ((double)ordenadas[centralInferior] + ordenadas[centralSuperior]) / DivisorMitad;
     }
 
     public static double Media(IEnumerable<int> duraciones) => duraciones.Average();
