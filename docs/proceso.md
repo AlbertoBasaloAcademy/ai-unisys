@@ -21,6 +21,7 @@ Los alumnos representan a la empresa: ellos deciden cómo se trabaja.
 ```bash
 winget install --id Microsoft.DotNet.SDK.10 -e
 dotnet build
+dotnet test
 dotnet format --verify-no-changes
 dotnet run --project src/AiUnisys.Cli -- --help
 ```
