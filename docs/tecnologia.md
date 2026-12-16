@@ -46,7 +46,7 @@ Un repo con el código, los documentos y las instrucciones del agente en `AGENTS
 ## Estilo de código
 
 - **Condiciones simples**: la condición de un `if` o de otra estructura condicional usa un solo comparador. Si hace falta más, se calcula antes en una variable con nombre. Ejemplo: `var estaEnRango = percentil is >= 0 and <= PercentilMaximo;` y después `if (!estaEnRango)`.
-- **Sin números mágicos**: un número con significado va en una constante con nombre.
+- **Sin números mágicos**: un número con significado va en una constante con nombre. Excepción: `0`, `1` y `-1` se pueden escribir directamente.
 - Idioma de los identificadores: [proceso](proceso.md#decidido-en-la-reunión-de-arranque).
 
 ## Lint
