@@ -32,4 +32,4 @@ Cada término tiene **una** definición. "No usar" indica sinónimos que evitamo
 
 ## Abierto
 
-- [ ] ¿Qué categorías tiene el CSV ficticio? (las categorías salen del histórico: [producto](producto.md#reglas-de-negocio))
+- [x] El [CSV ficticio](../data/historico-ficticio.csv) incluye `analista`, `programador`, `analista-programador`, `testing` y `biztalk`. Las categorías disponibles dependen del histórico.
