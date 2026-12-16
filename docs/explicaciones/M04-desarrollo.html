@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M04 · Desarrollo — explicación</title>
+<style>
+  :root {
+    --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --bg: #ffffff;
+    --soft: #f6f8fa; --accent: #0b5cad; --accent-soft: #e8f1fb;
+    --green: #1a7f37; --green-soft: #e6f4ea; --amber: #9a6700; --amber-soft: #fff4d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #e6edf3; --muted: #9198a1; --line: #3d444d; --bg: #0d1117;
+      --soft: #161b22; --accent: #58a6ff; --accent-soft: #12263f;
+      --green: #3fb950; --green-soft: #12261b; --amber: #d29922; --amber-soft: #2b2111;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  .kicker { margin: 0; color: var(--muted); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: .3rem 0 .4rem; }
+  .lead { color: var(--muted); margin: 0 0 1.8rem; }
+  h2 { font-size: 1.1rem; margin: 2.6rem 0 .9rem; display: flex; align-items: center; gap: .55rem; }
+  h2 .n {
+    display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%;
+    background: var(--accent); color: var(--bg); font-size: .85rem;
+  }
+  code {
+    font: .85em ui-monospace, "Cascadia Code", Consolas, monospace;
+    background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: .05em .3em;
+  }
+  a { color: var(--accent); }
+  .grid { display: grid; gap: .8rem; }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1rem; }
+  .card h3 { margin: 0 0 .4rem; font-size: .95rem; }
+  .card p { margin: .2rem 0; }
+  .card ul { margin: .2rem 0 0; padding-left: 1.1rem; }
+  .ok { border-color: var(--green); background: var(--green-soft); }
+  .warn { border-color: var(--amber); background: var(--amber-soft); }
+  .tag {
+    display: inline-block; font-size: .72rem; font-weight: 600; padding: .1rem .5rem; border-radius: 99px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  pre {
+    background: var(--soft); border: 1px solid var(--line); border-radius: 8px;
+    padding: .8rem 1rem; overflow-x: auto; font: .85rem/1.5 ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { font: 13px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--fg); }
+  svg .small { font-size: 11px; fill: var(--muted); }
+  svg .box { fill: var(--soft); stroke: var(--line); }
+  svg .boxa { fill: var(--accent-soft); stroke: var(--accent); }
+  svg .arrow { stroke: var(--muted); fill: none; stroke-width: 1.5; }
+  svg .head { fill: var(--muted); }
+  footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">Módulo M04 · rama <code>M04-desarrollo</code></p>
+<h1>Desarrollo: de la spec al código, con capas y revisión</h1>
+<p class="lead">
+  En M04 el prototipo deja paso a la primera pieza real: el comando <code>ingerir</code>.
+  El módulo también fija dónde va cada responsabilidad, escribe las reglas de código
+  y crea dos skills: una implementa una spec y otra revisa el resultado.
+</p>
+
+<h2><span class="n">1</span>El punto de partida</h2>
+<p>
+  M03 dejó specs con escenarios para los cinco pasos del <a href="../proceso.md#roadmap">roadmap</a>, pero ninguno estaba implementado.
+  El prototipo tenía todo en <code>Program.cs</code>: leía el CSV, calculaba la mediana y mostraba la estimación.
+  No guardaba nada, así que leía el CSV en cada ejecución.
+  Ahora <a href="../../src/AiUnisys.Cli/Program.cs">Program.cs</a> solo registra los comandos.
+</p>
+
+<h2><span class="n">2</span>Tres capas, en carpetas de un solo proyecto</h2>
+<p>Cada capa tiene una responsabilidad. Las dependencias van en un solo sentido, hacia Domain.</p>
+<svg viewBox="0 0 760 190" role="img" aria-label="Cli usa Application y Application usa Domain. Cli también usa los tipos de Domain">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" class="head"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="200" height="90" rx="10" class="box"/>
+  <text x="110" y="48" text-anchor="middle">Cli</text>
+  <text x="110" y="70" text-anchor="middle" class="small">comandos, lector del CSV</text>
+  <text x="110" y="88" text-anchor="middle" class="small">y almacén JSON</text>
+  <rect x="280" y="20" width="200" height="90" rx="10" class="box"/>
+  <text x="380" y="48" text-anchor="middle">Application</text>
+  <text x="380" y="70" text-anchor="middle" class="small">casos de uso</text>
+  <text x="380" y="88" text-anchor="middle" class="small">e interfaz del almacén</text>
+  <rect x="550" y="20" width="200" height="90" rx="10" class="boxa"/>
+  <text x="650" y="48" text-anchor="middle">Domain</text>
+  <text x="650" y="70" text-anchor="middle" class="small">Tarea, Historico</text>
+  <text x="650" y="88" text-anchor="middle" class="small">y Metricas</text>
+  <line x1="210" y1="65" x2="276" y2="65" class="arrow" marker-end="url(#a)"/>
+  <line x1="480" y1="65" x2="546" y2="65" class="arrow" marker-end="url(#a)"/>
+  <path d="M110,110 V150 H650 V114" class="arrow" marker-end="url(#a)"/>
+  <text x="380" y="170" text-anchor="middle" class="small">Cli usa los tipos de Domain, pero pide las reglas a través de Application</text>
+</svg>
+<p>
+  Domain y Application no usan la consola ni los ficheros. Así, las reglas no dependen de la CLI ni del formato JSON.
+  Las carpetas tienen un coste: el compilador no impide una dependencia prohibida, y el equipo la debe revisar.
+  Separar las capas en proyectos .NET queda aplazado (<a href="../arquitectura.md#componentes-de-la-cli">arquitectura</a>).
+</p>
+
+<h2><span class="n">3</span>El recorrido de una fila en <code>ingerir</code></h2>
+<p>El comando implementa el contrato de <a href="../specs/S0001.comando-ingerir/S0001.comando-ingerir.spec.md">S0001</a>. Cada paso está en una sola pieza.</p>
+<table>
+  <thead><tr><th>Paso</th><th>Pieza</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td>Leer</td><td><a href="../../src/AiUnisys.Cli/Cli/LectorCsv.cs">LectorCsv</a> · Cli</td><td>Separa el CSV en campos de texto, con su número de línea. No valida las reglas de negocio.</td></tr>
+    <tr><td>Validar</td><td><a href="../../src/AiUnisys.Cli/Domain/Tarea.cs">Tarea</a> · Domain</td><td>Crea la tarea o devuelve el motivo por el que la fila no es válida. Pasa la categoría a minúsculas.</td></tr>
+    <tr><td>Decidir</td><td><a href="../../src/AiUnisys.Cli/Domain/Historico.cs">Historico</a> · Domain</td><td>Clasifica el id: nuevo, ya existía o repetido en el CSV. Conserva siempre la primera tarea.</td></tr>
+    <tr><td>Coordinar</td><td><a href="../../src/AiUnisys.Cli/Application/IngerirHistorico.cs">IngerirHistorico</a> · Application</td><td>Ordena los pasos, cuenta los resultados y pide guardar.</td></tr>
+    <tr><td>Guardar</td><td><a href="../../src/AiUnisys.Cli/Cli/AlmacenJson.cs">AlmacenJson</a> · Cli</td><td>Escribe un fichero temporal y después sustituye el anterior. Un fallo no deja el histórico a medias.</td></tr>
+    <tr><td>Presentar</td><td><a href="../../src/AiUnisys.Cli/Cli/ComandoIngerir.cs">ComandoIngerir</a> · Cli</td><td>Muestra el resumen, los avisos y los errores, y devuelve el código de salida.</td></tr>
+  </tbody>
+</table>
+<p>Con el <a href="../../data/historico-ficticio.csv">CSV ficticio</a>, la primera ingesta y la segunda dan resultados distintos:</p>
+<pre>20 tareas nuevas, 0 ya existían, 0 filas saltadas
+0 tareas nuevas, 20 ya existían, 0 filas saltadas</pre>
+
+<h2><span class="n">4</span>El código también completa la spec</h2>
+<p>
+  S0001 tenía una pregunta abierta: qué pasa si falta la ruta del CSV.
+  En M04 se cerró como requisito <code>R10</code>, con su <a href="../features/F0004-comando-ingerir.feature">escenario</a>:
+  el comando muestra el error y el uso, termina con código 1 y conserva el histórico.
+</p>
+
+<h2><span class="n">5</span>Los cálculos, listos antes que sus comandos</h2>
+<p>
+  La mediana salió del prototipo a <a href="../../src/AiUnisys.Cli/Domain/Metricas.cs">Metricas</a>, en Domain.
+  Después se añadieron la media, el percentil y los cuartiles. Todos devuelven el valor sin redondear.
+  Ningún comando los usa todavía: <code>metricas</code> y <code>estimar</code> están pendientes.
+</p>
+
+<h2><span class="n">6</span>Reglas de código escritas</h2>
+<p>Una regla escrita sirve dos veces: antes, para implementar, y después, para revisar.</p>
+<div class="grid g3">
+  <div class="card">
+    <h3>Idioma</h3>
+    <p>El código va en español y sin tildes. Siguen en inglés las capas y las columnas del CSV (<a href="../proceso.md#decidido-en-la-reunión-de-arranque">proceso</a>).</p>
+  </div>
+  <div class="card">
+    <h3>Condiciones simples</h3>
+    <p>Una condición usa un solo comparador. Si hace falta más, se calcula antes en una variable con nombre (<a href="../tecnologia.md#estilo-de-código">tecnología</a>).</p>
+  </div>
+  <div class="card">
+    <h3>Sin números mágicos</h3>
+    <p>Un número con significado va en una constante. Se admiten <code>0</code>, <code>1</code> y <code>-1</code> (<a href="../tecnologia.md#estilo-de-código">tecnología</a>).</p>
+  </div>
+</div>
+
+<h2><span class="n">7</span>Dos skills: una implementa y otra revisa</h2>
+<div class="grid g3">
+  <div class="card">
+    <h3><a href="../../.claude/skills/implementar/SKILL.md">implementar</a></h3>
+    <p>Recibe el ID de una spec. Lee solo el contexto que afecta al cambio, limita los archivos, compila e informa. Deja los cambios sin commit.</p>
+  </div>
+  <div class="card">
+    <h3><a href="../../.claude/skills/revisar/SKILL.md">revisar</a></h3>
+    <p>Recibe una rama, un commit o una carpeta. Compara el código con tecnología, arquitectura y decisiones. Escribe un informe y no corrige nada.</p>
+  </div>
+</div>
+<p>Las dos leen las reglas en los documentos. Ninguna las copia, así que un cambio en la regla llega a las dos.</p>
+
+<h2><span class="n">8</span>La revisión: corregir el código o cambiar la regla</h2>
+<p>La <a href="../revisiones/M04-desarrollo.md">primera revisión</a> dio dos hallazgos, y cada uno se cerró de una forma distinta.</p>
+<div class="grid g3">
+  <div class="card ok">
+    <h3>H1 · Se corrigió el código</h3>
+    <p>El almacén JSON comprobaba reglas de negocio. Ahora la comprobación está en Domain, y el almacén la pide a través de <a href="../../src/AiUnisys.Cli/Application/ComprobarHistorico.cs">Application</a>.</p>
+  </div>
+  <div class="card ok">
+    <h3>H2 · Se cambió la regla</h3>
+    <p>El lector del CSV usaba <code>1</code> sin constante. El código era claro, y la regla admite ahora <code>0</code>, <code>1</code> y <code>-1</code>.</p>
+  </div>
+</div>
+
+<h2><span class="n">9</span>Lo que queda abierto</h2>
+<div class="grid g3">
+  <div class="card warn">
+    <h3>La estimación no funciona</h3>
+    <p>La skill <code>estimar</code> dependía del prototipo retirado. Volverá con S0002, S0004 y S0005.</p>
+  </div>
+  <div class="card warn">
+    <h3>Sin pruebas automáticas</h3>
+    <p>La ingesta se comprobó a mano. Los requisitos de S0001 siguen sin marcar.</p>
+  </div>
+  <div class="card warn">
+    <h3>Lector del CSV lento</h3>
+    <p>Con todos los campos entre comillas, 40 000 filas tardaron 33 segundos.</p>
+  </div>
+  <div class="card warn">
+    <h3>Métricas sin tareas</h3>
+    <p>Los cálculos lanzan una excepción con una lista vacía. Hay que resolverlo antes de usarlos en un comando.</p>
+  </div>
+  <div class="card warn">
+    <h3>Estilo sin comprobar</h3>
+    <p>Falta el <code>.editorconfig</code>. <code>dotnet format</code> solo aplica el formato por defecto.</p>
+  </div>
+  <div class="card warn">
+    <h3>Decisiones del equipo</h3>
+    <p>Falta el ADR de las capas en <a href="../decisiones.md">decisiones</a>. También falta decidir si los filtros <code>catch … when</code> siguen la regla de condiciones simples.</p>
+  </div>
+</div>
+
+<footer>
+  Fuentes: <a href="../arquitectura.md">arquitectura</a>, <a href="../tecnologia.md">tecnología</a>,
+  <a href="../proceso.md">proceso</a>, <a href="../specs/S0001.comando-ingerir/S0001.comando-ingerir.spec.md">S0001</a>,
+  <a href="../revisiones/M04-desarrollo.md">revisión del código</a>, <a href="../daily.md">daily</a>
+  y el código de <a href="../../src/AiUnisys.Cli/">src/AiUnisys.Cli</a>.
+</footer>
+
+</main>
+</body>
+</html>
