@@ -38,10 +38,7 @@ public sealed class AlmacenJson(string ruta) : IAlmacenHistorico
         }
 
         var tareas = Deserializar(texto);
-        var hayNoValidas = tareas.Any(t => t.MotivoNoValida() is not null);
-        var hayIdsRepetidos = tareas.DistinctBy(t => t.Id).Count() != tareas.Count;
-        var estaDanado = hayNoValidas || hayIdsRepetidos;
-        return estaDanado ? throw Danado() : tareas;
+        return ComprobarHistorico.EsValido(tareas) ? tareas : throw Danado();
     }
 
     public void Guardar(IReadOnlyList<Tarea> tareas)

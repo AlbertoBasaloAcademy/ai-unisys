@@ -22,6 +22,14 @@ public sealed class Historico
 
     public IReadOnlyList<Tarea> Tareas => _tareas;
 
+    /// <summary>Indica si todas las tareas cumplen las reglas de negocio y ningún id se repite.</summary>
+    public static bool SonValidas(IReadOnlyList<Tarea> tareas)
+    {
+        var hayNoValidas = tareas.Any(t => t.MotivoNoValida() is not null);
+        var hayIdsRepetidos = tareas.DistinctBy(t => t.Id).Count() != tareas.Count;
+        return !hayNoValidas && !hayIdsRepetidos;
+    }
+
     /// <summary>Añade la tarea al final si su id es nuevo. Si no, conserva la que ya está.</summary>
     public ResultadoDeAnadir Anadir(Tarea tarea)
     {
