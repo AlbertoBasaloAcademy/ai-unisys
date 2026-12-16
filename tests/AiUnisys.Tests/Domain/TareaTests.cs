@@ -10,10 +10,19 @@ public class TareaTests
     [Trait("Requisito", "S0001-R4")]
     public void Crear_CamposConEspacios_RecortaYPasaLaCategoriaAMinusculas()
     {
-        var (tarea, motivo) = Tarea.Crear(" T1 ", " Endpoint de login ", " Backend ", " 6 ");
+        // Arrange
+        const string id = " T1 ";
+        const string descripcion = " Endpoint de login ";
+        const string categoria = " Backend ";
+        const string duracion = " 6 ";
+        var esperada = new Tarea("T1", "Endpoint de login", "backend", 6);
 
+        // Act
+        var (tarea, motivo) = Tarea.Crear(id, descripcion, categoria, duracion);
+
+        // Assert
         Assert.Null(motivo);
-        Assert.Equal(new Tarea("T1", "Endpoint de login", "backend", 6), tarea);
+        Assert.Equal(esperada, tarea);
     }
 
     [Theory]
@@ -28,8 +37,10 @@ public class TareaTests
     [InlineData("T1", "Endpoint de login", "backend", "dos", MotivoDuracion)]
     public void Crear_FilaNoValida_DaElMotivo(string id, string descripcion, string categoria, string duracion, string esperado)
     {
+        // Act
         var (tarea, motivo) = Tarea.Crear(id, descripcion, categoria, duracion);
 
+        // Assert
         Assert.Null(tarea);
         Assert.Equal(esperado, motivo);
     }
@@ -40,10 +51,13 @@ public class TareaTests
     [InlineData(-1, MotivoDuracion)]
     public void MotivoNoValida_DuracionEnElLimite_SoloAdmitePositivas(int duracion, string? esperado)
     {
+        // Arrange
         var tarea = new Tarea("T1", "Endpoint de login", "backend", duracion);
 
+        // Act
         var motivo = tarea.MotivoNoValida();
 
+        // Assert
         Assert.Equal(esperado, motivo);
     }
 }

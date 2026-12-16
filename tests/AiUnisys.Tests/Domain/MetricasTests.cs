@@ -13,18 +13,23 @@ public class MetricasTests
     [InlineData(new[] { 10, 2, 4, 4 }, 4)]
     public void Mediana_DuracionesDesordenadas_DaElValorCentral(int[] duraciones, double esperada)
     {
+        // Act
         var mediana = Metricas.Mediana(duraciones);
 
+        // Assert
         Assert.Equal(esperada, mediana, Decimales);
     }
 
     [Fact]
     public void Mediana_DuracionesMaximas_NoDesborda()
     {
+        // Arrange
         int[] duraciones = [int.MaxValue, int.MaxValue];
 
+        // Act
         var mediana = Metricas.Mediana(duraciones);
 
+        // Assert
         Assert.Equal(int.MaxValue, mediana);
     }
 
@@ -34,8 +39,10 @@ public class MetricasTests
     [InlineData(new[] { 4, 4, 4, 5 }, 4.25)]
     public void Media_VariasDuraciones_NoRedondea(int[] duraciones, double esperada)
     {
+        // Act
         var media = Metricas.Media(duraciones);
 
+        // Assert
         Assert.Equal(esperada, media, Decimales);
     }
 
@@ -46,10 +53,13 @@ public class MetricasTests
     [InlineData(100, 9)]
     public void Percentil_DuracionesDesordenadas_InterpolaEntreLasMasCercanas(double percentil, double esperado)
     {
+        // Arrange
         int[] duraciones = [9, 3, 7, 6];
 
+        // Act
         var resultado = Metricas.Percentil(duraciones, percentil);
 
+        // Assert
         Assert.Equal(esperado, resultado, Decimales);
     }
 
@@ -59,42 +69,88 @@ public class MetricasTests
     [InlineData(double.NaN)]
     public void Percentil_FueraDeRango_LanzaExcepcion(double percentil)
     {
+        // Arrange
         int[] duraciones = [3, 6];
 
-        var error = Assert.Throws<ArgumentOutOfRangeException>(() => Metricas.Percentil(duraciones, percentil));
+        // Act
+        var error = Record.Exception(() => Metricas.Percentil(duraciones, percentil));
 
-        Assert.Equal("percentil", error.ParamName);
+        // Assert
+        var errorDeRango = Assert.IsType<ArgumentOutOfRangeException>(error);
+        Assert.Equal("percentil", errorDeRango.ParamName);
     }
 
     [Fact]
     public void Cuartiles_CuatroDuraciones_DaLosPercentiles25_50Y75()
     {
+        // Arrange
         int[] duraciones = [9, 3, 7, 6];
 
+        // Act
         var (primero, segundo, tercero) = Metricas.Cuartiles(duraciones);
 
+        // Assert
         Assert.Equal(5.25, primero, Decimales);
         Assert.Equal(6.5, segundo, Decimales);
         Assert.Equal(7.5, tercero, Decimales);
     }
 
     [Fact]
-    public void Mediana_SinDuraciones_LanzaErrorClaro() => ComprobarSinDuraciones(() => Metricas.Mediana([]));
-
-    [Fact]
-    public void Media_SinDuraciones_LanzaErrorClaro() => ComprobarSinDuraciones(() => Metricas.Media([]));
-
-    [Fact]
-    public void Percentil_SinDuraciones_LanzaErrorClaro() => ComprobarSinDuraciones(() => Metricas.Percentil([], 50));
-
-    [Fact]
-    public void Cuartiles_SinDuraciones_LanzaErrorClaro() => ComprobarSinDuraciones(() => Metricas.Cuartiles([]));
-
-    private static void ComprobarSinDuraciones(Action calcular)
+    public void Mediana_SinDuraciones_LanzaErrorClaro()
     {
-        var error = Assert.Throws<ArgumentException>(calcular);
+        // Arrange
+        int[] duraciones = [];
 
-        Assert.Equal("duraciones", error.ParamName);
-        Assert.StartsWith("No hay duraciones.", error.Message);
+        // Act
+        var error = Record.Exception(() => Metricas.Mediana(duraciones));
+
+        // Assert
+        AssertSinDuraciones(error);
+    }
+
+    [Fact]
+    public void Media_SinDuraciones_LanzaErrorClaro()
+    {
+        // Arrange
+        int[] duraciones = [];
+
+        // Act
+        var error = Record.Exception(() => Metricas.Media(duraciones));
+
+        // Assert
+        AssertSinDuraciones(error);
+    }
+
+    [Fact]
+    public void Percentil_SinDuraciones_LanzaErrorClaro()
+    {
+        // Arrange
+        int[] duraciones = [];
+
+        // Act
+        var error = Record.Exception(() => Metricas.Percentil(duraciones, 50));
+
+        // Assert
+        AssertSinDuraciones(error);
+    }
+
+    [Fact]
+    public void Cuartiles_SinDuraciones_LanzaErrorClaro()
+    {
+        // Arrange
+        int[] duraciones = [];
+
+        // Act
+        var error = Record.Exception(() => Metricas.Cuartiles(duraciones));
+
+        // Assert
+        AssertSinDuraciones(error);
+    }
+
+    private static void AssertSinDuraciones(Exception? error)
+    {
+        var errorDeArgumento = Assert.IsType<ArgumentException>(error);
+        Assert.Equal("duraciones", errorDeArgumento.ParamName);
+        Assert.StartsWith("No hay duraciones.", errorDeArgumento.Message);
     }
 }

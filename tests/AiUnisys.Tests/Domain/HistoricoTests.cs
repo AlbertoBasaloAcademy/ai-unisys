@@ -11,10 +11,13 @@ public class HistoricoTests
     [Trait("Requisito", "S0001-R1")]
     public void Anadir_IdNuevo_PoneLaTareaAlFinal()
     {
+        // Arrange
         var historico = new Historico([Alta]);
 
+        // Act
         var resultado = historico.Anadir(Login);
 
+        // Assert
         Assert.Equal(ResultadoDeAnadir.Nueva, resultado);
         Assert.Equal([Alta, Login], historico.Tareas);
     }
@@ -23,10 +26,14 @@ public class HistoricoTests
     [Trait("Requisito", "S0001-R2")]
     public void Anadir_IdDelHistorico_ConservaLaTareaAnterior()
     {
+        // Arrange
         var historico = new Historico([Login]);
+        var cambiada = Login with { Descripcion = "Otra", Duracion = 9 };
 
-        var resultado = historico.Anadir(Login with { Descripcion = "Otra", Duracion = 9 });
+        // Act
+        var resultado = historico.Anadir(cambiada);
 
+        // Assert
         Assert.Equal(ResultadoDeAnadir.YaExistia, resultado);
         Assert.Equal([Login], historico.Tareas);
     }
@@ -35,11 +42,14 @@ public class HistoricoTests
     [Trait("Requisito", "S0001-R2")]
     public void Anadir_IdConOtrasMayusculas_EsUnaTareaNueva()
     {
+        // Arrange
         var historico = new Historico([Login]);
         var otra = Alta with { Id = "t1" };
 
+        // Act
         var resultado = historico.Anadir(otra);
 
+        // Assert
         Assert.Equal(ResultadoDeAnadir.Nueva, resultado);
         Assert.Equal([Login, otra], historico.Tareas);
     }
@@ -48,11 +58,15 @@ public class HistoricoTests
     [Trait("Requisito", "S0001-R7")]
     public void Anadir_IdNuevoDosVeces_ConservaSoloLaPrimera()
     {
+        // Arrange
         var historico = new Historico([]);
         historico.Anadir(Login);
+        var repetida = Login with { Duracion = 4 };
 
-        var resultado = historico.Anadir(Login with { Duracion = 4 });
+        // Act
+        var resultado = historico.Anadir(repetida);
 
+        // Assert
         Assert.Equal(ResultadoDeAnadir.Repetida, resultado);
         Assert.Equal([Login], historico.Tareas);
     }
@@ -60,18 +74,39 @@ public class HistoricoTests
     [Fact]
     public void SonValidas_TareasCorrectas_DaVerdadero()
     {
-        Assert.True(Historico.SonValidas([Login, Alta]));
+        // Arrange
+        Tarea[] tareas = [Login, Alta];
+
+        // Act
+        var sonValidas = Historico.SonValidas(tareas);
+
+        // Assert
+        Assert.True(sonValidas);
     }
 
     [Fact]
     public void SonValidas_UnaTareaNoValida_DaFalso()
     {
-        Assert.False(Historico.SonValidas([Login, Alta with { Duracion = 0 }]));
+        // Arrange
+        Tarea[] tareas = [Login, Alta with { Duracion = 0 }];
+
+        // Act
+        var sonValidas = Historico.SonValidas(tareas);
+
+        // Assert
+        Assert.False(sonValidas);
     }
 
     [Fact]
     public void SonValidas_IdRepetido_DaFalso()
     {
-        Assert.False(Historico.SonValidas([Login, Alta with { Id = Login.Id }]));
+        // Arrange
+        Tarea[] tareas = [Login, Alta with { Id = Login.Id }];
+
+        // Act
+        var sonValidas = Historico.SonValidas(tareas);
+
+        // Assert
+        Assert.False(sonValidas);
     }
 }
