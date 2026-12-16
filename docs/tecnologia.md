@@ -44,6 +44,7 @@ Un repo con el código, los documentos y las instrucciones del agente en `AGENTS
 - Pruebas unitarias con xUnit, en el proyecto `tests/AiUnisys.Tests`. Empezamos por la capa Domain.
 - Las carpetas reflejan las capas: `Domain/Metricas.cs` se prueba en `tests/AiUnisys.Tests/Domain/MetricasTests.cs`.
 - Las pruebas se llaman `<Metodo>_<Caso>_<Resultado>`. Las que cubren un requisito llevan `[Trait("Requisito", "S0001-R4")]`.
+- Cada prueba sigue el patrón AAA, con los comentarios `// Arrange`, `// Act` y `// Assert`. Arrange se omite si los datos llegan por parámetros.
 - Sin librerías de mocks: los almacenes falsos se escriben a mano.
 - La skill [probar](../.claude/skills/probar/SKILL.md) genera las pruebas, las ejecuta y corrige los fallos. Cómo ejecutarlas: [proceso](proceso.md#compilar-y-ejecutar).
 

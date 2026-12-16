@@ -31,11 +31,42 @@ Deja fuera los getters, los records sin lógica y los métodos privados. Se prue
 
 - Una clase de pruebas por clase, en la carpeta que refleja su capa: `Domain/Metricas.cs` → `tests/AiUnisys.Tests/Domain/MetricasTests.cs`.
 - Nombre en español y sin tildes: `<Metodo>_<Caso>_<Resultado>`. Si cubre un requisito, añade `[Trait("Requisito", "S0001-R4")]`.
-- Un comportamiento por prueba. Separa con una línea en blanco preparar, actuar y comprobar.
+- Sigue el patrón AAA, como se explica abajo.
 - Usa `[Theory]` con `[InlineData]` si solo cambian los datos, y `[Fact]` en los demás casos.
 - Compara `double` con tolerancia si el cálculo tiene decimales no exactos.
 - Sin archivos, red, reloj, orden entre pruebas ni librerías de mocks. Para Application, escribe un almacén falso en memoria que implemente la interfaz.
 - Los datos y valores esperados pueden ir literales en la prueba.
+
+### Patrón AAA
+
+Cada prueba tiene tres partes, en este orden, con su comentario y una línea en blanco entre ellas:
+
+```csharp
+[Fact]
+[Trait("Requisito", "S0001-R2")]
+public void Anadir_IdDelHistorico_ConservaLaTareaAnterior()
+{
+    // Arrange
+    var historico = new Historico([Login]);
+    var cambiada = Login with { Duracion = 9 };
+
+    // Act
+    var resultado = historico.Anadir(cambiada);
+
+    // Assert
+    Assert.Equal(ResultadoDeAnadir.YaExistia, resultado);
+    Assert.Equal([Login], historico.Tareas);
+}
+```
+
+- **Arrange**: crea los datos y el estado previo. Si todo llega por `[InlineData]`, omite esta parte y su comentario.
+- **Act**: una sola llamada, la que se prueba. Guarda el resultado en una variable. No prepares datos dentro de la llamada.
+- **Assert**: comprueba un solo comportamiento. Puede tener varios `Assert` si describen el mismo resultado. No llames aquí al código que se prueba, salvo para leer su estado.
+- **Excepciones**: captúralas en Act con `Record.Exception(() => …)` y comprueba su tipo y sus datos en Assert. `Assert.Throws` mezcla las dos partes.
+- **Métodos de ayuda**: pueden agrupar `Assert` repetidos, con el prefijo `Assert`. No pueden esconder la llamada de Act.
+- Sin `if`, bucles ni `try` en la prueba. Si necesitas una segunda llamada en Act, son dos pruebas.
+
+Si amplías una clase de pruebas que no sigue el patrón, adáptala sin cambiar sus casos ni sus valores esperados.
 
 ## 4. Ejecuta
 
