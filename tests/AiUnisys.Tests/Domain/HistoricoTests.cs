@@ -109,4 +109,21 @@ public class HistoricoTests
         // Assert
         Assert.False(sonValidas);
     }
+
+    [Theory]
+    [Trait("Requisito", "S0003-R7")]
+    [InlineData("T2", "", 6, "tarea 2: falta la categoría")]
+    [InlineData("T2", "backend", 0, "tarea 2: la duración no es un entero positivo")]
+    [InlineData("T1", "backend", 6, "tarea 2: el id \"T1\" está repetido")]
+    public void MotivoNoValidas_SegundaTareaNoValida_DaSuPosicionYElMotivo(string id, string categoria, int duracion, string esperado)
+    {
+        // Arrange
+        Tarea[] tareas = [Login, new(id, "Endpoint de pagos", categoria, duracion)];
+
+        // Act
+        var motivo = Historico.MotivoNoValidas(tareas);
+
+        // Assert
+        Assert.Equal(esperado, motivo);
+    }
 }

@@ -1,3 +1,4 @@
+using System.Globalization;
 using AiUnisys.Domain;
 
 namespace AiUnisys.Tests.Domain;
@@ -145,6 +146,24 @@ public class MetricasTests
 
         // Assert
         AssertSinDuraciones(error);
+    }
+
+    [Theory]
+    [Trait("Requisito", "S0003-R5")]
+    [InlineData(4.25, "4.3")]
+    [InlineData(5.35, "5.4")]
+    [InlineData(4.24, "4.2")]
+    [InlineData(4, "4")]
+    public void Redondear_SegundoDecimal_RedondeaElCincoHaciaArriba(double metrica, string esperada)
+    {
+        // Arrange
+        var esperadaDecimal = decimal.Parse(esperada, CultureInfo.InvariantCulture);
+
+        // Act
+        var redondeada = Metricas.Redondear(metrica);
+
+        // Assert
+        Assert.Equal(esperadaDecimal, redondeada);
     }
 
     private static void AssertSinDuraciones(Exception? error)
