@@ -1,23 +1,27 @@
 # Daily
 
-> Inicio del 16/12/2026 · Rama `M04-desarrollo`.
+> Cierre del 16/12/2026 · Rama `M05-pruebas`, subida al remoto.
 
 ## Hecho
 
-- M03 integrado en `main`. Las cinco specs tienen escenarios en [features](features/).
-- M04 incorpora las capas en carpetas, `Metricas`, la skill `/implementar` y el comando `ingerir` de S0001.
-- Compilación sin avisos. Ensayo manual aislado con el CSV ficticio. Primera ingesta de 20 tareas y segunda sin altas. Sin ruta, error de uso y código 1. El histórico conserva 20 tareas.
+- M04 revisado e integrado en `main` ([revisión](revisiones/M04-desarrollo.md)).
+- Proyecto de pruebas `tests/AiUnisys.Tests` con xUnit y el patrón AAA ([reglas](tecnologia.md#pruebas)). Pasan las 50 pruebas unitarias de Domain y Application.
+- Skills [probar](../.claude/skills/probar/SKILL.md) y [desarrollar](../.claude/skills/desarrollar/SKILL.md). La segunda implementa una spec y la prueba, con un máximo de 3 vueltas.
+- Comando `metricas` de [S0003](specs/S0003.comando-metricas/S0003.comando-metricas.spec.md), desarrollado en una vuelta. Ensayo manual correcto con el CSV ficticio.
+- Corregidos el desbordamiento de la mediana y las tildes al redirigir la salida.
 
 ## Siguiente
 
-- Cerrar M04 con el [aviso de nombres](../curso/M04/M04-L02-P2.demo.md), el [contrato de ingesta](../curso/M04/M04-L03-P1.demo.md) y la [revisión del código](../curso/M04/M04-L99-P0-revision.pdf).
-- Revisar con el equipo el ADR de las capas en carpetas y los cambios de documentación.
-- En M05, partir de la mediana y de F0004. Aún no hay proyecto de pruebas. Queda pendiente verificar los requisitos.
+- **Pruebas e2e**: lanzar la CLI como proceso en una carpeta temporal y comprobar las dos salidas, el código y el JSON. Guía: [M05-L02-P2](../curso/M05/M05-L02-P2.demo.md).
+- Empezar por los escenarios de [ingerir](features/F0004-comando-ingerir.feature) y seguir con los de [metricas](features/F0002-comando-metricas.feature). Incluir lo que falta de S0003: la región en-US (R4) y el JSON sin permiso de lectura (R7).
+- Marcar los requisitos de S0001 y S0003 cuando las pruebas e2e los verifiquen.
+- Desarrollar S0002 y S0004.
 
 ## Bloqueos
 
-- La skill `/estimar` depende del prototipo retirado. Quedan pendientes S0002, S0004 y S0005 para estimar desde una descripción. S0003 sigue pendiente.
+- Ninguno para las pruebas e2e. La skill `/estimar` sigue sin funcionar: llama al prototipo retirado y necesita S0002, S0004 y S0005.
 
 ## Preguntas
 
+- ¿Las pruebas e2e van en un proyecto aparte o en `tests/AiUnisys.Tests`?
 - ¿Añadimos «Media» al glosario, y la media y el decimal a las reglas de negocio de S0003?
