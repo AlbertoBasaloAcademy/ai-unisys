@@ -14,7 +14,7 @@ Los alumnos representan a la empresa: ellos deciden cómo se trabaja.
 - **Control de versiones**: git.
 - **Ramas**: una rama por módulo del curso (por ejemplo, `M01-fundamentos`), no una por funcionalidad. La rama entra en `main` al terminar el módulo.
 - **Commits**: cada funcionalidad va en commits con Conventional Commits.
-- **Idioma**: trabajamos en español. El código y los comandos van en inglés.
+- **Idioma**: trabajamos en español, también en el código y en los comandos de la CLI. Los identificadores van sin tildes. Siguen en inglés los nombres de las capas (`Domain`, `Application`, `Cli`) y las columnas del [CSV](tecnologia.md#formato-del-histórico).
 
 ## Compilar y ejecutar
 
@@ -36,6 +36,10 @@ dotnet run --project src/AiUnisys.Cli -- --help
 ## Changelog
 
 > Una línea por módulo, al entrar su rama en `main`.
+
+- **M01-fundamentos** (2026-12-10): decisiones de la reunión de arranque, reglas del agente, skills `guardar` y `combinar`, y proyecto de consola de la CLI.
+- **M02-analisis** (2026-12-10): documentos de producto, tecnología, proceso y glosario, y prototipo que estima con la mediana por categoría.
+- **M03-especificaciones** (2026-12-15): skill `especificar`, y specs con escenarios de los cinco pasos del roadmap.
 
 ## Abierto
 

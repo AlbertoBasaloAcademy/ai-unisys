@@ -23,7 +23,7 @@ Un repo con el código, los documentos y las instrucciones del agente en `AGENTS
 ## Comandos de la CLI
 
 - `ingerir <csv>`, `metricas`, `estimar --categoria <c>` y `categorias` (lista las categorías del histórico para la skill).
-- Los comandos van en español y sin tildes, como excepción a la regla de idioma de [proceso](proceso.md).
+- Los comandos van en español y sin tildes, según la regla de idioma de [proceso](proceso.md).
 - La salida es solo texto legible; la skill la interpreta.
 
 ## Almacén del histórico
@@ -36,11 +36,18 @@ Un repo con el código, los documentos y las instrucciones del agente en `AGENTS
 - **Contenedores**: la skill, la CLI y el almacén JSON del histórico. Sistemas externos: el modelo (Claude) y el gestor de tareas.
 - .NET 10 con System.CommandLine.
 - Capas Domain / Application / Cli, con el prefijo `AiUnisys`.
+- Las capas son carpetas del proyecto `src/AiUnisys.Cli`: `Domain/`, `Application/` y `Cli/`. Cada una tiene su espacio de nombres: `AiUnisys.Domain`, `AiUnisys.Application` y `AiUnisys.Cli`. Dependencias permitidas: [componentes](arquitectura.md#componentes-de-la-cli).
 - Carpetas: `src/`, `data/`, `docs/` y `.claude/skills/`. Cómo compilar y ejecutar: [proceso](proceso.md#compilar-y-ejecutar).
 
 ## Pruebas
 
 - Por ahora sin pruebas.
+
+## Estilo de código
+
+- **Condiciones simples**: la condición de un `if` o de otra estructura condicional usa un solo comparador. Si hace falta más, se calcula antes en una variable con nombre. Ejemplo: `var estaEnRango = percentil is >= 0 and <= PercentilMaximo;` y después `if (!estaEnRango)`.
+- **Sin números mágicos**: un número con significado va en una constante con nombre. Excepción: `0`, `1` y `-1` se pueden escribir directamente.
+- Idioma de los identificadores: [proceso](proceso.md#decidido-en-la-reunión-de-arranque).
 
 ## Lint
 

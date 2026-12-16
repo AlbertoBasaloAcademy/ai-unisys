@@ -224,3 +224,13 @@ Feature: Comando ingerir
     Then la salida de error dice que no se puede guardar "data/historico.json"
     And el código de salida es distinto de 0
     And el contenido de "data/historico.json" es idéntico al de antes de la ejecución
+
+  @S0001-R10
+  Scenario: Falta la ruta del CSV
+    Given un histórico en "data/historico.json" con estas tareas:
+      | id | description       | category | duration |
+      | T1 | Endpoint de login | backend  | 6        |
+    When el desarrollador ejecuta "ingerir"
+    Then la salida de error dice "Error: falta la ruta del CSV. Uso: ingerir <csv>"
+    And el código de salida es 1
+    And el contenido de "data/historico.json" es idéntico al de antes de la ejecución
