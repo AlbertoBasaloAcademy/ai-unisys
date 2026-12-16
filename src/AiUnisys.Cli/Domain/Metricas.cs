@@ -7,6 +7,7 @@ public static class Metricas
     private const double SegundoCuartil = 50;
     private const double TercerCuartil = 75;
     private const double PercentilMaximo = 100;
+    private const int DecimalesDeMetrica = 1;
 
     public static double Mediana(IEnumerable<int> duraciones)
     {
@@ -22,6 +23,11 @@ public static class Metricas
     }
 
     public static double Media(IEnumerable<int> duraciones) => Ordenar(duraciones).Average();
+
+    /// <summary>Redondea una métrica a un decimal. Un 5 en el segundo decimal redondea hacia arriba.</summary>
+    /// <remarks>Usa decimal porque double no guarda exactos valores como 5,35.</remarks>
+    public static decimal Redondear(double metrica) =>
+        Math.Round((decimal)metrica, DecimalesDeMetrica, MidpointRounding.AwayFromZero);
 
     /// <summary>Percentil de 0 a 100, con interpolación lineal entre las dos duraciones más cercanas.</summary>
     public static double Percentil(IEnumerable<int> duraciones, double percentil)

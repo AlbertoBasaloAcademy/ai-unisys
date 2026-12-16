@@ -21,12 +21,32 @@ public sealed class AlmacenJson(string ruta) : IAlmacenHistorico
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
     };
 
+    private const string NoEsLista = "el JSON no es una lista de tareas";
+
     private sealed record TareaJson
     {
         [JsonPropertyName("id")] public required string Id { get; init; }
         [JsonPropertyName("description")] public required string Descripcion { get; init; }
         [JsonPropertyName("category")] public required string Categoria { get; init; }
         [JsonPropertyName("duration")] public required int Duracion { get; init; }
+    }
+
+    /// <summary>Una tarea leída. Admite campos sin valor para que las reglas den el motivo exacto.</summary>
+    private sealed record TareaLeida
+    {
+        [JsonPropertyName("id")] public string? Id { get; init; }
+        [JsonPropertyName("description")] public string? Descripcion { get; init; }
+        [JsonPropertyName("category")] public string? Categoria { get; init; }
+        [JsonPropertyName("duration")] public JsonElement Duracion { get; init; }
+
+        public Tarea ATarea() => new(Id ?? "", Descripcion ?? "", Categoria ?? "", LeerDuracion());
+
+        /// <summary>Da 0, que no es una duración válida, si falta o no es un entero.</summary>
+        private int LeerDuracion()
+        {
+            var esNumero = Duracion.ValueKind == JsonValueKind.Number;
+            return esNumero && Duracion.TryGetInt32(out var horas) ? horas : 0;
+        }
     }
 
     public IReadOnlyList<Tarea> Cargar()
@@ -38,7 +58,8 @@ public sealed class AlmacenJson(string ruta) : IAlmacenHistorico
         }
 
         var tareas = Deserializar(texto);
-        return ComprobarHistorico.EsValido(tareas) ? tareas : throw Danado();
+        var motivo = ComprobarHistorico.MotivoNoValido(tareas);
+        return motivo is null ? tareas : throw Danado(motivo);
     }
 
     public void Guardar(IReadOnlyList<Tarea> tareas)
@@ -81,19 +102,19 @@ public sealed class AlmacenJson(string ruta) : IAlmacenHistorico
     {
         try
         {
-            var filas = JsonSerializer.Deserialize<List<TareaJson?>>(texto, Opciones) ?? throw Danado();
+            var filas = JsonSerializer.Deserialize<List<TareaLeida?>>(texto, Opciones) ?? throw Danado(NoEsLista);
             return filas
-                .Select(f => f ?? throw Danado())
-                .Select(f => new Tarea(f.Id, f.Descripcion, f.Categoria, f.Duracion))
+                .Select(f => f ?? throw Danado(NoEsLista))
+                .Select(f => f.ATarea())
                 .ToList();
         }
         catch (JsonException)
         {
-            throw Danado();
+            throw Danado(NoEsLista);
         }
     }
 
-    private ErrorDeComando Danado() => new($"\"{ruta}\" está dañado");
+    private ErrorDeComando Danado(string motivo) => new($"\"{ruta}\" está dañado: {motivo}");
 
     private static void BorrarTemporal(string temporal)
     {

@@ -23,11 +23,23 @@ public sealed class Historico
     public IReadOnlyList<Tarea> Tareas => _tareas;
 
     /// <summary>Indica si todas las tareas cumplen las reglas de negocio y ningún id se repite.</summary>
-    public static bool SonValidas(IReadOnlyList<Tarea> tareas)
+    public static bool SonValidas(IReadOnlyList<Tarea> tareas) => MotivoNoValidas(tareas) is null;
+
+    /// <summary>La primera tarea que no cumple las reglas, por su posición desde 1, y el motivo. Null si todas las cumplen.</summary>
+    public static string? MotivoNoValidas(IReadOnlyList<Tarea> tareas)
     {
-        var hayNoValidas = tareas.Any(t => t.MotivoNoValida() is not null);
-        var hayIdsRepetidos = tareas.DistinctBy(t => t.Id).Count() != tareas.Count;
-        return !hayNoValidas && !hayIdsRepetidos;
+        var ids = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var (indice, tarea) in tareas.Index())
+        {
+            var motivo = tarea.MotivoNoValida();
+            motivo ??= ids.Add(tarea.Id) ? null : $"el id \"{tarea.Id}\" está repetido";
+            if (motivo is not null)
+            {
+                return $"tarea {indice + 1}: {motivo}";
+            }
+        }
+
+        return null;
     }
 
     /// <summary>Añade la tarea al final si su id es nuevo. Si no, conserva la que ya está.</summary>
