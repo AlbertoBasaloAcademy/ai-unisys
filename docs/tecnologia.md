@@ -12,7 +12,7 @@ Un repo con el código, los documentos y las instrucciones del agente en `AGENTS
 > Fecha: 2026-12-09.
 
 - **Forma del producto**: una CLI en C#.
-- **Tres comandos**: uno para ingerir el CSV, otro para las métricas y otro para estimar una duración.
+- **Cuatro comandos**: ver [comandos de la CLI](#comandos-de-la-cli).
 - **Quién la llama**: el desarrollador directamente, o una skill de Claude. La skill clasifica la tarea con un modelo, llama a la CLI con la categoría y corrige la estimación ([reglas](producto.md#reglas-de-negocio)).
 
 ## Formato del histórico
@@ -33,7 +33,7 @@ Un repo con el código, los documentos y las instrucciones del agente en `AGENTS
 
 ## Arquitectura
 
-- **Contenedores**: la skill, la CLI y el almacén JSON del histórico. Sistemas externos: el modelo (Claude) y el gestor de tareas.
+- **Contenedores** y sistemas externos: [arquitectura](arquitectura.md#contenedores).
 - .NET 10 con System.CommandLine.
 - Capas Domain / Application / Cli, con el prefijo `AiUnisys`.
 - Las capas son carpetas del proyecto `src/AiUnisys.Cli`: `Domain/`, `Application/` y `Cli/`. Cada una tiene su espacio de nombres: `AiUnisys.Domain`, `AiUnisys.Application` y `AiUnisys.Cli`. Dependencias permitidas: [componentes](arquitectura.md#componentes-de-la-cli).
@@ -56,9 +56,9 @@ Un repo con el código, los documentos y las instrucciones del agente en `AGENTS
 
 ## Lint
 
-- Reglas de estilo en `.editorconfig`, aplicadas con `dotnet format`. Cómo ejecutarlo: [proceso](proceso.md#compilar-y-ejecutar).
+- Reglas de estilo en `.editorconfig` ([pendiente de crear](proceso.md#abierto)), aplicadas con `dotnet format`. Cómo ejecutarlo: [proceso](proceso.md#compilar-y-ejecutar).
 
 ## Abierto
 
-- [ ] ¿Qué entidades tiene cada capa? (M03 y M04)
+- [x] ¿Qué entidades tiene cada capa? Ver [componentes](arquitectura.md#componentes-de-la-cli).
 - [x] Pruebas unitarias desde M05, con xUnit. Ver [pruebas](#pruebas).

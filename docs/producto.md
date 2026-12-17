@@ -32,9 +32,10 @@ Estimar la duración de una tarea nueva a partir del histórico de tareas termin
 - La ingesta añade al histórico las tareas con id nuevo y conserva las que ya existen.
 - La ingesta salta las filas no válidas (falta un campo o la duración no es un entero positivo) y avisa de cada una.
 - Las categorías válidas son las que existen en el histórico. La skill pide esa lista a la CLI y elige una.
-- Las métricas dan la mediana de la duración por categoría.
+- Las métricas dan la mediana y la media de la duración por categoría, con un decimal.
 - La dificultad es fácil, normal o difícil. Sus factores son 0,75, 1 y 1,5.
 - La estimación corregida es la estimación multiplicada por el factor de la dificultad, redondeada a horas enteras.
+- Al redondear a horas enteras, un resultado que acaba en ,5 sube.
 
 ## Abierto
 

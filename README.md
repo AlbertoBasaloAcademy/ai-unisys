@@ -12,16 +12,19 @@ git clone https://github.com/AlbertoBasaloAcademy/ai-unisys.git
 
 ## Contenido
 
-- Material del [curso en PDF](curso/), en una carpeta por sesión.
+- Material del [curso en PDF](curso/), en una carpeta por módulo.
 - Incluye los documentos para repasar y los guiones de las prácticas.
 
 ## La aplicación del curso
 
-> Propuesta: una aplicación interna que usa los datos del equipo. El problema y la tecnología se deciden en la primera sesión.
+> Una CLI y una skill que estiman la duración de una tarea nueva con el histórico del equipo.
 
 - Qué es y para quién: [docs/producto.md](docs/producto.md).
-- Decisiones técnicas, instalación y carpetas: [docs/tecnologia.md](docs/tecnologia.md).
-- Cómo trabajamos: [docs/proceso.md](docs/proceso.md).
+- Tecnología y carpetas: [docs/tecnologia.md](docs/tecnologia.md).
+- Piezas del sistema: [docs/arquitectura.md](docs/arquitectura.md).
+- Decisiones técnicas y sus motivos: [docs/decisiones.md](docs/decisiones.md).
+- Entidades y relaciones: [docs/modelo-datos.md](docs/modelo-datos.md).
+- Cómo trabajamos, instalamos y ejecutamos: [docs/proceso.md](docs/proceso.md).
 - Palabras del dominio: [docs/glosario.md](docs/glosario.md).
 - Material del curso: [curso/](curso/).
 
