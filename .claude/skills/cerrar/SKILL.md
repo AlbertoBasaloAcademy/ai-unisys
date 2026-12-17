@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Cerrar
 
-1. Lee `docs/daily.md` si existe. Busca el último cierre con `git log -1 --format=%H -G'^[^>[:space:]]' -- docs/daily.md`. El filtro descarta los commits que solo cambian la línea «Última actividad», que escribe un hook local.
+1. Lee `docs/daily.md` si existe. Busca el último cierre con `git log -1 --format=%H -G'^[^>[:space:]]' -- docs/daily.md`. El filtro descarta los commits que solo cambian la línea «Última actividad», que escribe el hook de cierre de sesión.
 2. Lee los commits de todas las ramas locales desde el último cierre: `git log --branches --not <último-cierre>`. La primera vez: `git log --branches --not main`, o `git log HEAD` si solo existe `main`. Así entran también las ramas aparte, como un prototipo. Consulta `git status --short` y distingue cambios sin guardar de trabajo terminado.
 3. Lee `AGENTS.md` y solo los documentos y el código que cambiaron y necesitas para el cierre. Usa el repo actual como única fuente.
 4. Si necesitas aclarar qué sigue, haz una sola pregunta cerrada con la opción recomendada primero. Espera la respuesta.
