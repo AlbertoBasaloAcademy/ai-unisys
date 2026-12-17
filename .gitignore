@@ -5,3 +5,4 @@ obj/
 .claude/settings.local.json
 tmp/
 temp/
+TestResults/

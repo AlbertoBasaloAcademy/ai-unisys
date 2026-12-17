@@ -37,11 +37,16 @@ Un repo con el código, los documentos y las instrucciones del agente en `AGENTS
 - .NET 10 con System.CommandLine.
 - Capas Domain / Application / Cli, con el prefijo `AiUnisys`.
 - Las capas son carpetas del proyecto `src/AiUnisys.Cli`: `Domain/`, `Application/` y `Cli/`. Cada una tiene su espacio de nombres: `AiUnisys.Domain`, `AiUnisys.Application` y `AiUnisys.Cli`. Dependencias permitidas: [componentes](arquitectura.md#componentes-de-la-cli).
-- Carpetas: `src/`, `data/`, `docs/` y `.claude/skills/`. Cómo compilar y ejecutar: [proceso](proceso.md#compilar-y-ejecutar).
+- Carpetas: `src/`, `tests/`, `data/`, `docs/` y `.claude/skills/`. Cómo compilar y ejecutar: [proceso](proceso.md#compilar-y-ejecutar).
 
 ## Pruebas
 
-- Por ahora sin pruebas.
+- Pruebas unitarias con xUnit, en el proyecto `tests/AiUnisys.Tests`. Empezamos por la capa Domain.
+- Las carpetas reflejan las capas: `Domain/Metricas.cs` se prueba en `tests/AiUnisys.Tests/Domain/MetricasTests.cs`.
+- Las pruebas se llaman `<Metodo>_<Caso>_<Resultado>`. Las que cubren un requisito llevan `[Trait("Requisito", "S0001-R4")]`.
+- Cada prueba sigue el patrón AAA, con los comentarios `// Arrange`, `// Act` y `// Assert`. Arrange se omite si los datos llegan por parámetros.
+- Sin librerías de mocks: los almacenes falsos se escriben a mano.
+- La skill [probar](../.claude/skills/probar/SKILL.md) genera las pruebas, las ejecuta y corrige los fallos. Cómo ejecutarlas: [proceso](proceso.md#compilar-y-ejecutar).
 
 ## Estilo de código
 
@@ -56,4 +61,4 @@ Un repo con el código, los documentos y las instrucciones del agente en `AGENTS
 ## Abierto
 
 - [ ] ¿Qué entidades tiene cada capa? (M03 y M04)
-- [ ] ¿Cuándo añadimos pruebas y con qué herramienta?
+- [x] Pruebas unitarias desde M05, con xUnit. Ver [pruebas](#pruebas).

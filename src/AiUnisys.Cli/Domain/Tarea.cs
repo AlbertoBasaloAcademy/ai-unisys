@@ -11,7 +11,7 @@ public sealed record Tarea(string Id, string Descripcion, string Categoria, int 
     public static (Tarea? Tarea, string? Motivo) Crear(string id, string descripcion, string categoria, string duracion)
     {
         var esEntero = int.TryParse(duracion.Trim(), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var horas);
-        var tarea = new Tarea(id.Trim(), descripcion.Trim(), categoria.Trim().ToLowerInvariant(), horas);
+        var tarea = new Tarea(id.Trim(), descripcion.Trim(), NormalizarCategoria(categoria), horas);
 
         var motivo = tarea.MotivoCampoVacio();
         motivo ??= string.IsNullOrWhiteSpace(duracion) ? "falta la duración" : null;
@@ -19,6 +19,9 @@ public sealed record Tarea(string Id, string Descripcion, string Categoria, int 
 
         return motivo is null ? (tarea, null) : (null, motivo);
     }
+
+    /// <summary>La categoría recortada y en minúsculas, como se guarda en el histórico.</summary>
+    public static string NormalizarCategoria(string categoria) => categoria.Trim().ToLowerInvariant();
 
     /// <summary>Por qué la tarea no cumple las reglas de negocio, o null si es válida.</summary>
     public string? MotivoNoValida() => MotivoCampoVacio() ?? (Duracion <= 0 ? MotivoDuracion : null);
