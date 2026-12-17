@@ -42,7 +42,7 @@ flowchart LR
 
 ## Componentes de la CLI
 
-> Decidido el 2026-12-15: las capas son carpetas de un solo proyecto, con este reparto de componentes. El almacén JSON va en la capa Cli. S0001 conecta ComandoIngerir, IngerirHistorico y AlmacenJson. S0003 conecta ComandoMetricas, CalcularMetricas y AlmacenJson. Program.cs registra los comandos `ingerir` y `metricas`.
+> Decidido el 2026-12-15: las capas son carpetas de un solo proyecto, con este reparto de componentes. El almacén JSON va en la capa Cli. S0001 conecta ComandoIngerir, IngerirHistorico y AlmacenJson. S0003 conecta ComandoMetricas, CalcularMetricas y AlmacenJson. S0002 conecta ComandoCategorias con el mismo caso de uso, CalcularMetricas, y no muestra la media. S0004 conecta ComandoEstimar, EstimarDuracion y AlmacenJson. Program.cs registra los comandos `ingerir`, `categorias`, `metricas` y `estimar`.
 
 ```mermaid
 flowchart LR
@@ -76,7 +76,7 @@ flowchart LR
 - **Lector del CSV**. Separa el CSV en filas de campos de texto, con su número de línea. No valida las reglas de negocio.
 - **Almacén JSON**. Es el único componente que lee y guarda el JSON. Implementa la interfaz que define Application.
 - **Casos de uso**. Ordenan los pasos de cada comando, cuentan los resultados y piden cargar o guardar el histórico. No saben que es un JSON.
-- **Reglas y cálculos**. Validan las tareas, deciden si un id repetido entra en el histórico y calculan las métricas y la estimación. La clase [Metricas](../src/AiUnisys.Cli/Domain/Metricas.cs) tiene los cálculos sobre las duraciones y el redondeo de las métricas a un decimal. `Tarea` e `Historico` ya forman parte de Domain. Queda pendiente el redondeo de la estimación.
+- **Reglas y cálculos**. Validan las tareas, deciden si un id repetido entra en el histórico y calculan las métricas y la estimación. La clase [Metricas](../src/AiUnisys.Cli/Domain/Metricas.cs) tiene los cálculos sobre las duraciones, el redondeo de las métricas a un decimal y la estimación: la mediana redondeada a horas enteras, con el ,5 hacia arriba. `Tarea` e `Historico` ya forman parte de Domain. `Tarea` tiene también la regla que normaliza la categoría, que usan `ingerir` y `estimar`.
 
 ### Dependencia permitida
 
