@@ -10,6 +10,7 @@ var raiz = new RootCommand("Estima la duración de una tarea a partir del histó
     ComandoIngerir.Crear(),
     ComandoCategorias.Crear(),
     ComandoMetricas.Crear(),
+    ComandoEstimar.Crear(),
 };
 
 return raiz.Parse(args).Invoke();

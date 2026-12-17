@@ -22,6 +22,10 @@ public static class Metricas
         return ((double)ordenadas[centralInferior] + ordenadas[centralSuperior]) / DivisorMitad;
     }
 
+    /// <summary>La mediana redondeada a horas enteras. Si acaba en ,5 redondea hacia arriba.</summary>
+    public static int Estimacion(IEnumerable<int> duraciones) =>
+        (int)Math.Round(Mediana(duraciones), MidpointRounding.AwayFromZero);
+
     public static double Media(IEnumerable<int> duraciones) => Ordenar(duraciones).Average();
 
     /// <summary>Redondea una métrica a un decimal. Un 5 en el segundo decimal redondea hacia arriba.</summary>
