@@ -166,6 +166,35 @@ public class MetricasTests
         Assert.Equal(esperadaDecimal, redondeada);
     }
 
+    [Theory]
+    [Trait("Requisito", "S0004-R3")]
+    [InlineData(new[] { 9, 3, 4 }, 4)]
+    [InlineData(new[] { 5, 4 }, 5)]
+    [InlineData(new[] { 8, 5 }, 7)]
+    [InlineData(new[] { 5, 6 }, 6)]
+    [InlineData(new[] { int.MaxValue, int.MaxValue }, int.MaxValue)]
+    public void Estimacion_VariasDuraciones_RedondeaLaMedianaHaciaArriba(int[] duraciones, int esperada)
+    {
+        // Act
+        var estimacion = Metricas.Estimacion(duraciones);
+
+        // Assert
+        Assert.Equal(esperada, estimacion);
+    }
+
+    [Fact]
+    public void Estimacion_SinDuraciones_LanzaErrorClaro()
+    {
+        // Arrange
+        int[] duraciones = [];
+
+        // Act
+        var error = Record.Exception(() => Metricas.Estimacion(duraciones));
+
+        // Assert
+        AssertSinDuraciones(error);
+    }
+
     private static void AssertSinDuraciones(Exception? error)
     {
         var errorDeArgumento = Assert.IsType<ArgumentException>(error);
