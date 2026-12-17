@@ -1,0 +1,122 @@
+[
+  {
+    "id": "T001",
+    "description": "Recoger los requisitos del alta de clientes",
+    "category": "analista",
+    "duration": 6
+  },
+  {
+    "id": "T002",
+    "description": "Crear el endpoint de login",
+    "category": "programador",
+    "duration": 6
+  },
+  {
+    "id": "T003",
+    "description": "Diseñar y crear el informe de ventas",
+    "category": "analista-programador",
+    "duration": 12
+  },
+  {
+    "id": "T004",
+    "description": "Probar el carrito",
+    "category": "testing",
+    "duration": 3
+  },
+  {
+    "id": "T005",
+    "description": "Crear la orquestación de pedidos",
+    "category": "biztalk",
+    "duration": 14
+  },
+  {
+    "id": "T006",
+    "description": "Documentar las reglas del cálculo de IVA",
+    "category": "analista",
+    "duration": 4
+  },
+  {
+    "id": "T007",
+    "description": "Corregir el cálculo de IVA",
+    "category": "programador",
+    "duration": 3
+  },
+  {
+    "id": "T008",
+    "description": "Definir y crear la búsqueda de facturas",
+    "category": "analista-programador",
+    "duration": 9
+  },
+  {
+    "id": "T009",
+    "description": "Probar la integración de envíos, con errores",
+    "category": "testing",
+    "duration": 7
+  },
+  {
+    "id": "T010",
+    "description": "Crear el mapa de facturas a XML",
+    "category": "biztalk",
+    "duration": 8
+  },
+  {
+    "id": "T011",
+    "description": "Analizar el cierre mensual",
+    "category": "analista",
+    "duration": 8
+  },
+  {
+    "id": "T012",
+    "description": "Crear el servicio de notificaciones",
+    "category": "programador",
+    "duration": 9
+  },
+  {
+    "id": "T013",
+    "description": "Definir y crear la exportación a PDF",
+    "category": "analista-programador",
+    "duration": 10
+  },
+  {
+    "id": "T014",
+    "description": "Probar el rendimiento del login",
+    "category": "testing",
+    "duration": 5
+  },
+  {
+    "id": "T015",
+    "description": "Configurar el puerto de recepción de pedidos",
+    "category": "biztalk",
+    "duration": 5
+  },
+  {
+    "id": "T016",
+    "description": "Definir los casos de uso del panel de control",
+    "category": "analista",
+    "duration": 5
+  },
+  {
+    "id": "T017",
+    "description": "Crear la tabla paginada de productos",
+    "category": "programador",
+    "duration": 6
+  },
+  {
+    "id": "T018",
+    "description": "Analizar y migrar la tabla de pedidos",
+    "category": "analista-programador",
+    "duration": 15
+  },
+  {
+    "id": "T019",
+    "description": "Probar el flujo de pago",
+    "category": "testing",
+    "duration": 6
+  },
+  {
+    "id": "T020",
+    "description": "Corregir el esquema del mensaje de envíos",
+    "category": "biztalk",
+    "duration": 6
+  }
+]
