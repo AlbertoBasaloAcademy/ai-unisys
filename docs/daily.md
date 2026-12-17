@@ -1,25 +1,24 @@
 # Daily
 
-> Cierre del 16/12/2026 · Rama `M05-pruebas`, subida al remoto.
+> Cierre del 17/12/2026 · Módulo M05 terminado. `M05-pruebas` integrada en `main`. Rama siguiente: `M06-mantenimiento`.
 
 ## Hecho
 
-- M04 revisado e integrado en `main` ([revisión](revisiones/M04-desarrollo.md)).
-- Proyecto de pruebas `tests/AiUnisys.Tests` con xUnit y el patrón AAA ([reglas](tecnologia.md#pruebas)). Pasan las 50 pruebas unitarias de Domain y Application.
-- Skills [probar](../.claude/skills/probar/SKILL.md) y [desarrollar](../.claude/skills/desarrollar/SKILL.md). La segunda implementa una spec y la prueba, con un máximo de 3 vueltas.
-- Comando `metricas` de [S0003](specs/S0003.comando-metricas/S0003.comando-metricas.spec.md), desarrollado en una vuelta. Ensayo manual correcto con el CSV ficticio.
-- Corregidos el desbordamiento de la mediana y las tildes al redirigir la salida.
+- Comandos `categorias` ([S0002](specs/S0002.comando-categorias/S0002.comando-categorias.spec.md)) y `estimar` ([S0004](specs/S0004.comando-estimar/S0004.comando-estimar.spec.md)). La CLI ya tiene sus cuatro comandos. Pasan las 66 pruebas unitarias de Domain y Application.
+- Skill [estimar](../.claude/skills/estimar/SKILL.md) de [S0005](specs/S0005.skill-estimar/S0005.skill-estimar.spec.md): recibe una descripción y da la estimación corregida. Ensayo manual correcto. No se probó un fallo del comando `estimar`.
+- Histórico con las 20 tareas ficticias en `data/historico.json`. Va en el repo por decisión del equipo.
+- [Explicación del módulo M05](explicaciones/M05-pruebas.html).
 
 ## Siguiente
 
-- **Pruebas e2e**: lanzar la CLI como proceso en una carpeta temporal y comprobar las dos salidas, el código y el JSON. Guía: [M05-L02-P2](../curso/M05/M05-L02-P2.demo.md).
-- Empezar por los escenarios de [ingerir](features/F0004-comando-ingerir.feature) y seguir con los de [metricas](features/F0002-comando-metricas.feature). Incluir lo que falta de S0003: la región en-US (R4) y el JSON sin permiso de lectura (R7).
-- Marcar los requisitos de S0001 y S0003 cuando las pruebas e2e los verifiquen.
-- Desarrollar S0002 y S0004.
+1. Añadir M04 y M05 al [changelog](proceso.md#changelog).
+2. **Lecciones de mantenimiento (M06)**: refactorizar el código y una skill, mantener la documentación y seguir un requisito hasta su prueba. El material no está en la rama: lo quitó `acf68ef` y se puede recuperar de `42576e2`.
+3. **Pruebas e2e**: lanzar la CLI como proceso en una carpeta temporal. Incluir de S0003 la región en-US (R4) y el JSON sin permiso de lectura (R7). Guía: [M05-L02-P2](../curso/M05/M05-L02-P2.demo.md).
+4. Marcar los requisitos de las specs cuando haya evidencias. Ninguno está marcado.
 
 ## Bloqueos
 
-- Ninguno para las pruebas e2e. La skill `/estimar` sigue sin funcionar: llama al prototipo retirado y necesita S0002, S0004 y S0005.
+- Ninguno.
 
 ## Preguntas
 
