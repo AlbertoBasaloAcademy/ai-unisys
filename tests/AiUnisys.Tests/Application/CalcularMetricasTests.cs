@@ -7,6 +7,7 @@ public class CalcularMetricasTests
 {
     [Fact]
     [Trait("Requisito", "S0003-R1")]
+    [Trait("Requisito", "S0002-R1")]
     public void Ejecutar_VariasCategorias_DaTareasMedianaYMediaDeCadaUna()
     {
         // Arrange
@@ -28,6 +29,7 @@ public class CalcularMetricasTests
 
     [Fact]
     [Trait("Requisito", "S0003-R3")]
+    [Trait("Requisito", "S0002-R3")]
     public void Ejecutar_CategoriasDesordenadas_LasOrdenaPorNombre()
     {
         // Arrange
@@ -48,6 +50,7 @@ public class CalcularMetricasTests
 
     [Fact]
     [Trait("Requisito", "S0003-R6")]
+    [Trait("Requisito", "S0002-R5")]
     public void Ejecutar_SinHistorico_DaUnaListaVacia()
     {
         // Arrange
@@ -62,6 +65,7 @@ public class CalcularMetricasTests
 
     [Fact]
     [Trait("Requisito", "S0003-R8")]
+    [Trait("Requisito", "S0002-R7")]
     public void Ejecutar_ConHistorico_NoLoGuarda()
     {
         // Arrange
@@ -73,5 +77,41 @@ public class CalcularMetricasTests
 
         // Assert
         Assert.Equal(0, almacen.VecesGuardado);
+    }
+
+    [Fact]
+    [Trait("Requisito", "S0002-R2")]
+    public void Ejecutar_UnaSolaTarea_CuentaUnaYSuDuracionEsLaMediana()
+    {
+        // Arrange
+        var almacen = new AlmacenEnMemoria(new Tarea("T1", "Pruebas del carrito", "pruebas", 3));
+        var calculo = new CalcularMetricas(almacen);
+
+        // Act
+        var metricas = calculo.Ejecutar();
+
+        // Assert
+        var pruebas = Assert.Single(metricas);
+        Assert.Equal(1, pruebas.Tareas);
+        Assert.Equal(3.0m, pruebas.Mediana);
+    }
+
+    [Fact]
+    [Trait("Requisito", "S0002-R1")]
+    public void Ejecutar_CategoriasQueCambianEnMayusculas_NoLasUne()
+    {
+        // Arrange
+        var almacen = new AlmacenEnMemoria(
+            new Tarea("T1", "Endpoint de login", "backend", 6),
+            new Tarea("T2", "Endpoint de pagos", "Backend", 4));
+        var calculo = new CalcularMetricas(almacen);
+
+        // Act
+        var metricas = calculo.Ejecutar();
+
+        // Assert
+        Assert.Equal(2, metricas.Count);
+        Assert.Contains(metricas, m => m.Categoria == "backend" && m.Mediana == 6.0m);
+        Assert.Contains(metricas, m => m.Categoria == "Backend" && m.Mediana == 4.0m);
     }
 }
