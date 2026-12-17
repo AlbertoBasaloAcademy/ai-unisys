@@ -49,9 +49,9 @@ public static class ComandoMetricas
     private static string Linea(MetricasDeCategoria metricas)
     {
         var tareas = metricas.Tareas == 1 ? "tarea" : "tareas";
-        return $"{metricas.Categoria}: {metricas.Tareas} {tareas}, mediana {Formatear(metricas.Mediana)}, media {Formatear(metricas.Media)}";
+        return $"{metricas.Categoria}: {metricas.Tareas} {tareas}, mediana {FormatearConUnDecimal(metricas.Mediana)}, media {FormatearConUnDecimal(metricas.Media)}";
     }
 
     /// <summary>Un decimal y con punto, igual en cualquier máquina.</summary>
-    private static string Formatear(decimal metrica) => metrica.ToString(UnDecimal, CultureInfo.InvariantCulture);
+    private static string FormatearConUnDecimal(decimal metrica) => metrica.ToString(UnDecimal, CultureInfo.InvariantCulture);
 }
