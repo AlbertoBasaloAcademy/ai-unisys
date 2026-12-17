@@ -1,9 +1,19 @@
-// Hook SessionEnd: anota la última actividad en tmp/yyyymmdd.log y en docs/daily.md.
-// No guarda mensajes ni datos del chat. No llama al agente ni hace commits.
+// Hooks SessionEnd y UserPromptSubmit: anotan la actividad en tmp/yyyymmdd.log.
+// UserPromptSubmit guarda el texto completo del mensaje en el log, que git ignora.
+// SessionEnd actualiza también docs/daily.md, sin datos del chat.
+// No llama al agente ni hace commits. No escribe en stdout: en UserPromptSubmit iría al contexto.
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+let entrada = {};
+try {
+  if (!process.stdin.isTTY) entrada = JSON.parse(readFileSync(0, 'utf8'));
+} catch {
+  // Sin datos del evento, se anota como un cierre de sesión.
+}
+const esMensaje = entrada.hook_event_name === 'UserPromptSubmit';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ahora = new Date();
@@ -19,11 +29,13 @@ try {
 }
 rama ||= 'sin rama';
 
+// El mensaje va en una sola línea para que cada línea del log sea un evento.
+const detalle = esMensaje ? ` UserPromptSubmit ${String(entrada.prompt ?? '').replace(/\s+/g, ' ').trim()}` : '';
 mkdirSync(join(raiz, 'tmp'), { recursive: true });
-appendFileSync(join(raiz, 'tmp', `${anio}${mes}${dia}.log`), `${anio}-${mes}-${dia} ${hora} ${rama}\n`);
+appendFileSync(join(raiz, 'tmp', `${anio}${mes}${dia}.log`), `${anio}-${mes}-${dia} ${hora} ${rama}${detalle}\n`);
 
 const daily = join(raiz, 'docs', 'daily.md');
-if (existsSync(daily)) {
+if (!esMensaje && existsSync(daily)) {
   const texto = readFileSync(daily, 'utf8');
   const salto = texto.includes('\r\n') ? '\r\n' : '\n';
   const resto = texto.replace(/^> Última actividad:.*(?:\r?\n|$)/gm, '').trimEnd();
