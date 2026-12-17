@@ -18,7 +18,7 @@ Uso: `/implementar <ID de spec> [encargo]`. Argumentos: `$ARGUMENTS`. El ID es, 
    - `docs/tecnologia.md`: formatos, rutas, librerías, pruebas o estilo de código.
    - `docs/arquitectura.md`: capas, componentes y dependencias permitidas.
    - `docs/decisiones.md`: los ADR del tema.
-5. Ejecuta `git status --short`. Anota los cambios previos: no son tuyos, no los deshagas.
+5. Ejecuta `git status --short`. Anota los cambios previos: no son tuyos, no los deshagas. Si no estás dentro del ciclo de `desarrollar`, ejecuta también `dotnet build` y `dotnet test`, y anota los avisos y los fallos previos. Si no compila, informa y para.
 
 ## 2. Resuelve las dudas
 
@@ -36,7 +36,7 @@ Uso: `/implementar <ID de spec> [encargo]`. Argumentos: `$ARGUMENTS`. El ID es, 
 
 - Haz solo lo que piden la spec y el encargo.
 - Respeta las dependencias entre capas. No añadas paquetes que no estén en `docs/tecnologia.md` sin preguntar.
-- Si hay un proyecto de pruebas, añade pruebas de los escenarios del encargo. Si no lo hay, no lo crees. Dentro del ciclo de `desarrollar`, no escribas pruebas: lo hace `probar`.
+- No escribas ni edites pruebas: lo hace `probar`.
 - No copies convenciones en `AGENTS.md`. Si falta una en los documentos, dilo en el informe.
 
 ## 5. Comprueba
@@ -46,7 +46,7 @@ Usa los comandos de `docs/proceso.md`, desde la raíz del repo:
 1. Compila. Distingue los avisos nuevos de los previos.
 2. Comprueba el formato solo de los archivos C# que has creado o editado: `dotnet format --verify-no-changes --include <archivos>`.
 3. Ejecuta las pruebas disponibles. Cero pruebas ejecutadas no es un resultado correcto: es una omisión.
-4. Si algo falla por tu cambio, corrígelo y repite las comprobaciones. Si el fallo es previo o está fuera de tus archivos, no lo arregles: infórmalo.
+4. Si algo falla por tu cambio, corrígelo y repite las comprobaciones. Si el mismo fallo sigue tras tres intentos, para e informa. Dentro del ciclo de `desarrollar`, corrige solo los errores de compilación y de formato: los fallos de las pruebas los devuelves en el informe. Si el fallo es previo o está fuera de tus archivos, no lo arregles: infórmalo.
 5. Compara `git status --short` con el estado inicial. Comprueba que solo has cambiado archivos asignados.
 
 ## 6. Informa
@@ -54,7 +54,7 @@ Usa los comandos de `docs/proceso.md`, desde la raíz del repo:
 - **Cambios**: los archivos y el requisito (`R1`, `R2`…) que cubre cada uno.
 - **Comandos**: cada comando ejecutado y su resultado real.
 - **Omisiones**: requisitos sin cubrir, escenarios sin probar y comprobaciones que no has podido hacer, con el motivo.
-- **Pendiente**: cambios en archivos no asignados, llamadas por conectar y decisiones técnicas que conviene revisar.
+- **Pendiente**: cambios en archivos no asignados, llamadas por conectar y decisiones técnicas que conviene revisar. Propón los pasos siguientes: `/probar <ID>` y después `/verificar <ID>`.
 
 ## Límites
 

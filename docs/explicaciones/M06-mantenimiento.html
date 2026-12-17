@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M06 · Mantenimiento — explicación</title>
+<style>
+  :root {
+    --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --bg: #ffffff;
+    --soft: #f6f8fa; --accent: #0b5cad; --accent-soft: #e8f1fb;
+    --green: #1a7f37; --green-soft: #e6f4ea; --amber: #9a6700; --amber-soft: #fff4d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #e6edf3; --muted: #9198a1; --line: #3d444d; --bg: #0d1117;
+      --soft: #161b22; --accent: #58a6ff; --accent-soft: #12263f;
+      --green: #3fb950; --green-soft: #12261b; --amber: #d29922; --amber-soft: #2b2111;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  .kicker { margin: 0; color: var(--muted); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: .3rem 0 .4rem; }
+  .lead { color: var(--muted); margin: 0 0 1.8rem; }
+  h2 { font-size: 1.1rem; margin: 2.6rem 0 .9rem; display: flex; align-items: center; gap: .55rem; }
+  h2 .n {
+    display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%;
+    background: var(--accent); color: var(--bg); font-size: .85rem;
+  }
+  code {
+    font: .85em ui-monospace, "Cascadia Code", Consolas, monospace;
+    background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: .05em .3em;
+  }
+  a { color: var(--accent); }
+  .grid { display: grid; gap: .8rem; }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1rem; }
+  .card h3 { margin: 0 0 .4rem; font-size: .95rem; }
+  .card p { margin: .2rem 0; }
+  .card ul { margin: .2rem 0 0; padding-left: 1.1rem; }
+  .ok { border-color: var(--green); background: var(--green-soft); }
+  .warn { border-color: var(--amber); background: var(--amber-soft); }
+  .tag {
+    display: inline-block; font-size: .72rem; font-weight: 600; padding: .1rem .5rem; border-radius: 99px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  pre {
+    background: var(--soft); border: 1px solid var(--line); border-radius: 8px;
+    padding: .8rem 1rem; overflow-x: auto; font: .85rem/1.5 ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { font: 13px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--fg); }
+  svg .small { font-size: 11px; fill: var(--muted); }
+  svg .box { fill: var(--soft); stroke: var(--line); }
+  svg .boxa { fill: var(--accent-soft); stroke: var(--accent); }
+  svg .arrow { stroke: var(--muted); fill: none; stroke-width: 1.5; }
+  svg .head { fill: var(--muted); }
+  footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">Módulo M06 · rama <code>M06-mantenimiento</code></p>
+<h1>Mantenimiento: cambiar sin romper y saber qué está comprobado</h1>
+<p class="lead">
+  M06 no añade funciones a la CLI. Añade skills para simplificar el código, mantener los documentos y verificar las specs.
+  También registra la última actividad de forma automática.
+  La rama sigue abierta: aún no está en <code>main</code>.
+</p>
+
+<h2><span class="n">1</span>El punto de partida</h2>
+<p>
+  M05 dejó la CLI con sus cuatro comandos, la skill <code>estimar</code> y 66 pruebas unitarias.
+  Pero los documentos no seguían el ritmo: <a href="../tecnologia.md">tecnología</a> hablaba de tres comandos y el glosario no definía la media.
+  Además, ningún requisito de las specs estaba marcado como cumplido.
+</p>
+
+<h2><span class="n">2</span>Primero informar, después editar</h2>
+<p>Las tres skills nuevas siguen la misma idea: comprueban, proponen y esperan. Solo editan lo que la persona acepta, y no hacen commit.</p>
+<table>
+  <thead><tr><th>Skill</th><th>Pregunta que responde</th><th>Qué puede editar</th></tr></thead>
+  <tbody>
+    <tr><td><a href="../../.claude/skills/refactorizar/SKILL.md">refactorizar</a></td><td>¿Se entiende mejor el código y hace lo mismo?</td><td>Un archivo de código, con un solo cambio.</td></tr>
+    <tr><td><a href="../../.claude/skills/documentar/SKILL.md">documentar</a></td><td>¿Dicen los documentos lo que hace la aplicación?</td><td>El README, producto, tecnología, arquitectura y glosario.</td></tr>
+    <tr><td><a href="../../.claude/skills/verificar/SKILL.md">verificar</a></td><td>¿Cumple la aplicación cada requisito de la spec?</td><td>Las casillas de los requisitos en la spec.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">3</span>Refactorizar: el mismo resultado, un nombre más claro</h2>
+<p>
+  <code>refactorizar</code> guarda el resultado de las pruebas y de un comando antes de editar, y lo compara después.
+  Si algo cambia, para y explica la causa probable.
+</p>
+<p>El módulo hizo un cambio pequeño en <a href="../../src/AiUnisys.Cli/Cli/ComandoMetricas.cs">ComandoMetricas</a>. El nombre nuevo dice qué formato se aplica:</p>
+<pre>Formatear(metricas.Media)              // antes
+FormatearConUnDecimal(metricas.Media)  // después</pre>
+<p>El método es privado, así que el cambio no afecta a ningún otro archivo. Las 66 pruebas siguen pasando.</p>
+
+<h2><span class="n">4</span>Documentar: el código no decide las reglas</h2>
+<p>
+  <code>documentar</code> separa tres cosas: lo que se ve (hecho), lo que se deduce (inferencia) y lo que nadie ha decidido (pregunta).
+  Que el código haga algo no significa que deba hacerlo. Si el código contradice una regla, puede ser un defecto, y la skill pregunta.
+</p>
+<p>La revisión de los documentos dejó estos cambios:</p>
+<table>
+  <thead><tr><th>Documento</th><th>Qué dice ahora</th></tr></thead>
+  <tbody>
+    <tr><td><a href="../glosario.md">Glosario</a></td><td>Define «Media». Aclara que la categoría viene del CSV en el histórico y que la skill la asigna en una tarea nueva.</td></tr>
+    <tr><td><a href="../producto.md#reglas-de-negocio">Producto</a></td><td>Las métricas dan la mediana y la media, con un decimal. Al redondear a horas enteras, un ,5 sube.</td></tr>
+    <tr><td><a href="../tecnologia.md">Tecnología</a></td><td>Son cuatro comandos. Enlaza los contenedores en vez de repetirlos.</td></tr>
+    <tr><td><a href="../../README.md">README</a></td><td>Describe la aplicación real y enlaza también arquitectura, decisiones y modelo de datos.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">5</span>Verificar: comprobar el comando desde fuera</h2>
+<p>
+  Una prueba unitaria comprueba una clase, no el comando completo.
+  <code>verificar</code> ejecuta los escenarios de la spec con la CLI compilada, en una carpeta temporal, y da un estado a cada requisito.
+</p>
+<div class="grid g3">
+  <div class="card ok"><h3>Comprobado</h3><p>Se ejecutaron todos sus escenarios, pasan y cubren todo el texto.</p></div>
+  <div class="card warn"><h3>Parcial</h3><p>Hay evidencia, pero falta una parte. Una prueba unitaria sola se queda aquí.</p></div>
+  <div class="card"><h3>Sin evidencia</h3><p>No se ejecutó nada. Un escenario escrito no cuenta.</p></div>
+  <div class="card"><h3>Incumplido</h3><p>Falla un escenario o una prueba. La skill propone volver a <code>desarrollar</code>.</p></div>
+</div>
+<p>
+  El hilo entre las piezas es el identificador. Por ejemplo, <code>S0003-R5</code> une el requisito de la
+  <a href="../specs/S0003.comando-metricas/S0003.comando-metricas.spec.md">spec</a>, su
+  <a href="../features/F0002-comando-metricas.feature">escenario</a> y su <a href="../../tests/AiUnisys.Tests/Domain/MetricasTests.cs">prueba</a>.
+</p>
+
+<h2><span class="n">6</span>Cada skill del ciclo hace una sola cosa</h2>
+<p>M06 también ajusta dos skills que ya existían, para que encajen con la nueva. En azul, lo que el módulo añade.</p>
+<svg viewBox="0 0 760 110" role="img" aria-label="Implementar cambia el código, probar escribe las pruebas, verificar comprueba la spec y combinar lleva el módulo a main y actualiza el changelog">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" class="head"/>
+    </marker>
+  </defs>
+  <rect x="10" y="20" width="150" height="70" rx="10" class="box"/>
+  <text x="85" y="50" text-anchor="middle">Implementar</text>
+  <text x="85" y="70" text-anchor="middle" class="small">solo el código</text>
+  <rect x="210" y="20" width="150" height="70" rx="10" class="box"/>
+  <text x="285" y="50" text-anchor="middle">Probar</text>
+  <text x="285" y="70" text-anchor="middle" class="small">solo las pruebas</text>
+  <rect x="410" y="20" width="150" height="70" rx="10" class="boxa"/>
+  <text x="485" y="50" text-anchor="middle">Verificar</text>
+  <text x="485" y="70" text-anchor="middle" class="small">la spec, desde fuera</text>
+  <rect x="610" y="20" width="140" height="70" rx="10" class="box"/>
+  <text x="680" y="50" text-anchor="middle">Combinar</text>
+  <text x="680" y="70" text-anchor="middle" class="small">main y changelog</text>
+  <line x1="160" y1="55" x2="206" y2="55" class="arrow" marker-end="url(#a)"/>
+  <line x1="360" y1="55" x2="406" y2="55" class="arrow" marker-end="url(#a)"/>
+  <line x1="560" y1="55" x2="606" y2="55" class="arrow" marker-end="url(#a)"/>
+</svg>
+<ul>
+  <li><a href="../../.claude/skills/implementar/SKILL.md">implementar</a> ya no escribe pruebas. Mide el estado antes de editar y para si el mismo fallo sigue tras tres intentos.</li>
+  <li><a href="../../.claude/skills/combinar/SKILL.md">combinar</a> añade la línea del módulo al <a href="../proceso.md#changelog">changelog</a> y completa las que falten.</li>
+</ul>
+
+<h2><span class="n">7</span>Un hook anota la actividad, el equipo escribe las decisiones</h2>
+<p>
+  Al cerrar una sesión de Claude Code, el hook <a href="../../.claude/hooks/actividad.mjs">actividad.mjs</a> anota la fecha, la hora y la rama.
+  No llama al modelo ni guarda nada del chat.
+</p>
+<table>
+  <thead><tr><th>Dónde</th><th>Qué guarda</th><th>En git</th></tr></thead>
+  <tbody>
+    <tr><td><code>tmp/20261217.log</code></td><td>Una línea por cada cierre: <code>2026-12-17 16:51 M06-mantenimiento</code></td><td>No</td></tr>
+    <tr><td><a href="../daily.md">docs/daily.md</a></td><td>Una sola línea, «Última actividad», que se reemplaza cada vez.</td><td>Sí</td></tr>
+  </tbody>
+</table>
+<p>
+  Esto tenía un efecto en la skill <a href="../../.claude/skills/cerrar/SKILL.md">cerrar</a>, que busca el último commit del daily para saber qué hay de nuevo.
+  Ahora ignora los commits que solo cambian esa línea, para no confundir actividad con un cierre.
+</p>
+
+<h2><span class="n">8</span>Lo que queda abierto</h2>
+<div class="grid g3">
+  <div class="card warn">
+    <h3>Specs sin marcar</h3>
+    <p>La skill <code>verificar</code> existe, pero ningún requisito de las cinco specs está marcado todavía.</p>
+  </div>
+  <div class="card warn">
+    <h3>Pruebas e2e</h3>
+    <p>No hay ninguna. <code>verificar</code> ejecuta escenarios, pero no crea pruebas automáticas.</p>
+  </div>
+  <div class="card warn">
+    <h3>Changelog atrasado</h3>
+    <p>Faltan M04 y M05. <code>combinar</code> debe añadirlos, junto con M06, al integrar esta rama.</p>
+  </div>
+  <div class="card warn">
+    <h3>Daily sin actualizar</h3>
+    <p>Aún pregunta por «Media» y da por perdido el material de M06. Las dos cosas ya están en la rama.</p>
+  </div>
+</div>
+
+<footer>
+  Fuentes: <a href="../producto.md">producto</a>, <a href="../tecnologia.md">tecnología</a>, <a href="../proceso.md">proceso</a>,
+  <a href="../glosario.md">glosario</a>, <a href="../daily.md">daily</a>, las skills y el hook de <a href="../../.claude/">.claude</a>,
+  y las <a href="../../curso/M06/">prácticas de M06</a>. Módulo anterior: <a href="M05-pruebas.html">M05</a>.
+</footer>
+
+</main>
+</body>
+</html>

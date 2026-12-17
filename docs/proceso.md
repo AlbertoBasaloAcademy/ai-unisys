@@ -41,6 +41,9 @@ dotnet run --project src/AiUnisys.Cli -- --help
 - **M01-fundamentos** (2026-12-10): decisiones de la reunión de arranque, reglas del agente, skills `guardar` y `combinar`, y proyecto de consola de la CLI.
 - **M02-analisis** (2026-12-10): documentos de producto, tecnología, proceso y glosario, y prototipo que estima con la mediana por categoría.
 - **M03-especificaciones** (2026-12-15): skill `especificar`, y specs con escenarios de los cinco pasos del roadmap.
+- **M04-desarrollo** (2026-12-16): comando `ingerir` en lugar del prototipo, cálculo de métricas en la capa Domain, y skills `implementar` y `revisar`.
+- **M05-pruebas** (2026-12-17): comandos `metricas`, `categorias` y `estimar`, pruebas unitarias con xUnit, y skills `probar`, `desarrollar` y `estimar` desde la descripción de la tarea.
+- **M06-mantenimiento** (2026-12-17): skills `refactorizar`, `documentar` y `verificar`, documentos alineados con la aplicación, y registro automático de la actividad con hooks.
 
 ## Abierto
 

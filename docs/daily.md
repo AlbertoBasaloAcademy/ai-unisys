@@ -1,20 +1,20 @@
 # Daily
 
-> Cierre del 17/12/2026 · Módulo M05 terminado. `M05-pruebas` integrada en `main`. Rama siguiente: `M06-mantenimiento`.
+> Cierre del 17/12/2026 · Módulo M06 en curso en `M06-mantenimiento`. Aún no está en `main`.
 
 ## Hecho
 
-- Comandos `categorias` ([S0002](specs/S0002.comando-categorias/S0002.comando-categorias.spec.md)) y `estimar` ([S0004](specs/S0004.comando-estimar/S0004.comando-estimar.spec.md)). La CLI ya tiene sus cuatro comandos. Pasan las 66 pruebas unitarias de Domain y Application.
-- Skill [estimar](../.claude/skills/estimar/SKILL.md) de [S0005](specs/S0005.skill-estimar/S0005.skill-estimar.spec.md): recibe una descripción y da la estimación corregida. Ensayo manual correcto. No se probó un fallo del comando `estimar`.
-- Histórico con las 20 tareas ficticias en `data/historico.json`. Va en el repo por decisión del equipo.
-- [Explicación del módulo M05](explicaciones/M05-pruebas.html).
+- Skills nuevas: [refactorizar](../.claude/skills/refactorizar/SKILL.md), [documentar](../.claude/skills/documentar/SKILL.md) y [verificar](../.claude/skills/verificar/SKILL.md). `implementar` ya no escribe pruebas y `combinar` añade el módulo al changelog.
+- Nombre más claro para el formato de un decimal en `ComandoMetricas` (S0003).
+- README, [producto](producto.md), [tecnología](tecnologia.md) y [glosario](glosario.md) alineados con la aplicación. «Media» ya es un término y las reglas dicen que las métricas llevan un decimal.
+- Hook [actividad](../.claude/hooks/actividad.mjs): anota en `tmp/` cada cierre de sesión y cada mensaje enviado, con su texto completo. `tmp/` no va a git.
 
 ## Siguiente
 
-1. Añadir M04 y M05 al [changelog](proceso.md#changelog).
-2. **Lecciones de mantenimiento (M06)**: refactorizar el código y una skill, mantener la documentación y seguir un requisito hasta su prueba. El material no está en la rama: lo quitó `acf68ef` y se puede recuperar de `42576e2`.
-3. **Pruebas e2e**: lanzar la CLI como proceso en una carpeta temporal. Incluir de S0003 la región en-US (R4) y el JSON sin permiso de lectura (R7). Guía: [M05-L02-P2](../curso/M05/M05-L02-P2.demo.md).
-4. Marcar los requisitos de las specs cuando haya evidencias. Ninguno está marcado.
+1. Corregir la [explicación de M06](explicaciones/M06-mantenimiento.html). Dice que el hook no guarda nada del chat, y ya no es cierto.
+2. Verificar [S0003](specs/S0003.comando-metricas/S0003.comando-metricas.spec.md) con `/verificar`, en especial R4 (región en-US) y R7 (JSON sin permiso de lectura). Ningún requisito de las cinco specs está marcado.
+3. Cerrar en S0003 las preguntas abiertas sobre la media y el decimal. El glosario y las reglas ya las responden.
+4. Integrar M06 con `/combinar`. Añade también al [changelog](proceso.md#changelog) las líneas de M04 y M05, que faltan.
 
 ## Bloqueos
 
@@ -23,4 +23,6 @@
 ## Preguntas
 
 - ¿Las pruebas e2e van en un proyecto aparte o en `tests/AiUnisys.Tests`?
-- ¿Añadimos «Media» al glosario, y la media y el decimal a las reglas de negocio de S0003?
+- ¿Guardamos o borramos la transcripción `docs/2026-12-17-164320-desarrollar-s0002-….txt`? Está sin seguimiento en git.
+
+> Última actividad: 17/12/2026 16:54 · Rama: `M06-mantenimiento`
