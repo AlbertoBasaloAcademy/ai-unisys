@@ -25,4 +25,4 @@
 - ¿Las pruebas e2e van en un proyecto aparte o en `tests/AiUnisys.Tests`?
 - ¿Guardamos o borramos la transcripción `docs/2026-12-17-164320-desarrollar-s0002-….txt`? Está sin seguimiento en git.
 
-> Última actividad: 17/12/2026 16:54 · Rama: `M06-mantenimiento`
+> Última actividad: 17/12/2026 17:29 · Rama: `main`
